@@ -148,6 +148,7 @@ Tek sunucuda Docker Compose (`docker-compose.yml`): web (nginx) + api, yalnız `
 
 ## Önemli Notlar
 
+- PR açılmaz: değişiklikler doğrudan `master`'a commit edilir (Buğra, 2026-12-27).
 - AI avatar **birinci şahıs** konuşur: "Ben Buğra..." — sistem prompt'u bu şekilde kurulu, değiştirme.
 - ChromaDB elle yeniden kurulmak zorunda değil: knowledge.json, doküman üretim mantığı veya embedding modeli değişince backend ilk istekte indeksi kendisi yeniler. Zorla kurmak/incelemek için `python build_knowledge_base.py --force` / `--show`.
 - Prompt'un sabit kısmı (kurallar + profil) başta, değişken kısmı sonda tutulur — bu sıralamayı bozma (önbellek destekleyen servislerde isabet sağlar).
