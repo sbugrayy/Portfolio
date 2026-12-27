@@ -49,11 +49,11 @@
       "name": "BUĞRA.AI",
       "aliases": ["dijital klon", "digital clone", "bu site", "bu portfolyo", "bu chatbot", "this site", "this website", "this portfolio", "this chatbot"],
       "short_description": "Ziyaretçilerin portfolyomu okumak yerine benim dijital klonumla sohbet ettiği, RAG tabanlı yapay zekâ avatarlı kişisel portfolyo sitesi.",
-      "long_description": "Şu an benimle (dijital klonumla) konuştuğun bu portfolyo sitesi. React ve Vite ile geliştirilen arayüzde Three.js ile sesin FFT verisine tepki veren 3D bir küre, Tone.js ile sohbet durumuna göre değişen 4 katmanlı prosedürel müzik, Framer Motion animasyonları ve Zustand state yönetimi var. FastAPI backend'de knowledge.json'dan derlenen kayıtlar yerel sentence-transformers embedding'leriyle ChromaDB'de indeksleniyor; sorular anlamsal ve anahtar kelime aramasını birleştiren hibrit retrieval ile ilgili kayıtlara bağlanıyor ve Groq üzerindeki LLM ile birinci şahıs, kaynak kartlı yanıtlara dönüşüyor. Türkçe ve İngilizce yanıt veriyor; frontend Vercel'de, backend Hugging Face Spaces üzerinde Docker ile çalışıyor.",
-      "stack": ["React", "Vite", "JavaScript", "Three.js", "Tone.js", "Framer Motion", "Zustand", "Python", "FastAPI", "LangChain", "ChromaDB", "sentence-transformers", "Groq", "Docker", "Vercel", "Hugging Face Spaces"],
+      "long_description": "Şu an benimle (dijital klonumla) konuştuğun bu portfolyo sitesi. React ve Vite ile geliştirilen arayüzde Three.js ile sesin FFT verisine tepki veren 3D bir küre, Tone.js ile sohbet durumuna göre değişen 4 katmanlı prosedürel müzik, Framer Motion animasyonları ve Zustand state yönetimi var. FastAPI backend'de knowledge.json'dan derlenen kayıtlar yerel sentence-transformers embedding'leriyle ChromaDB'de indeksleniyor; sorular anlamsal ve anahtar kelime aramasını birleştiren hibrit retrieval ile ilgili kayıtlara bağlanıyor ve Evren API üzerindeki açık kaynak bir LLM ile birinci şahıs, kaynak kartlı yanıtlara dönüşüyor. Türkçe ve İngilizce yanıt veriyor; frontend ve backend kendi sunucumda Docker ile çalışıyor.",
+      "stack": ["React", "Vite", "JavaScript", "Three.js", "Tone.js", "Framer Motion", "Zustand", "Python", "FastAPI", "LangChain", "ChromaDB", "sentence-transformers", "Evren API", "Docker", "nginx", "Caddy"],
       "tags": ["RAG", "LLM", "Portfolio", "Three.js", "FastAPI", "Digital Clone"],
       "github": "https://github.com/sbugrayy/Portfolio",
-      "url": "https://bugrayildirim.vercel.app/"
+      "url": "https://bugrayildirim.tr/"
     },
     {
       "name": "İKA Kontrol Sistemi",

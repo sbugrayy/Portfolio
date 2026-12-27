@@ -24,7 +24,7 @@ portfolyo/
     │   ├── knowledge.py     # knowledge.json → kayıt dokümanları, profil özeti, varlıklar, teknoloji haritası
     │   ├── embeddings.py    # sentence-transformers sarmalayıcı (e5/Qwen3 sorgu önekleri)
     │   ├── index.py         # Chroma + BM25 hibrit arama, parmak izi ile otomatik tazelik
-    │   └── pipeline.py      # soru analizi → bağlam seçimi → prompt → Groq (yedekli) → temiz cevap
+    │   └── pipeline.py      # soru analizi → bağlam seçimi → prompt → LLM (yedekli) → temiz cevap
     ├── eval/
     │   ├── golden_set.json  # regresyon test soruları (beklenen kayıtlar + olgular)
     │   └── run_eval.py      # retrieval (çevrimdışı) ve uçtan uca (--e2e) değerlendirme
@@ -39,7 +39,7 @@ portfolyo/
 2. **Sabitleme** — soruda adı/alias'ı geçen proje/şirket/okul, niyet kalıpları (iletişim, diller, "şu an nerede…") ve takip sorularında önceki turun varlıkları doğrudan bağlama eklenir.
 3. **Hibrit arama** — anlamsal (Chroma) + BM25, RRF ile birleştirilir; alaka kapısı alan dışı sorularda kayıt seçmez.
 4. **Teknoloji haritası** — "X kullandın mı?" sorularında X'i kullanan proje/roller deterministik olarak verilir (uydurmayı engeller).
-5. **Groq zinciri** — `CHAT_MODEL` başarısız olursa (model kaldırıldı / 429 / zaman aşımı) `CHAT_MODEL_FALLBACKS` sırayla denenir. Çıktıdan Markdown ve `<think>` temizlenir.
+5. **LLM zinciri** (OpenAI uyumlu API, varsayılan Evren) — `CHAT_MODEL` başarısız olursa (model kaldırıldı / 429 / zaman aşımı) `CHAT_MODEL_FALLBACKS` sırayla denenir. Çıktıdan Markdown ve `<think>` temizlenir.
 6. **Tazelik** — indeks, dokümanlar + embedding modelinden hesaplanan parmak iziyle saklanır; knowledge.json değişince ilk istekte kendini yeniden kurar.
 
 ---
@@ -52,7 +52,7 @@ portfolyo/
 | 3D / WebGL | Three.js (systems/ altında kapsüllü) |
 | State | Zustand |
 | Backend | Python, FastAPI, Uvicorn |
-| AI / RAG | LangChain, ChromaDB + BM25 hibrit arama, Groq API (qwen/qwen3.8-27b → openai/gpt-oss-120b → openai/gpt-oss-20b yedek zinciri) |
+| AI / RAG | LangChain, ChromaDB + BM25 hibrit arama, OpenAI uyumlu LLM API (varsayılan Evren: gemma-4-31b → qwen3-vl-30b) |
 | Embedding | sentence-transformers (`LOCAL_EMBEDDING_MODEL`, config.py) |
 
 ---
@@ -115,9 +115,10 @@ portfolyo/
 ## Ortam Değişkenleri (`.env`)
 
 ```
-GROQ_API_KEY=
+LLM_API_KEY=               # Evren anahtarı (evren_llm_...)
+LLM_BASE_URL=              # opsiyonel, varsayılan Evren
 GITHUB_TOKEN=
-CHAT_MODEL=                # opsiyonel, varsayılan qwen/qwen3.8-27b
+CHAT_MODEL=                # opsiyonel, varsayılan gemma-4-31b
 CHAT_MODEL_FALLBACKS=      # opsiyonel, virgülle ayrılmış yedek modeller
 LOCAL_EMBEDDING_MODEL=     # opsiyonel, değişince indeks otomatik yeniden kurulur
 ```
@@ -139,9 +140,15 @@ npm run dev
 
 ---
 
+## Yayın
+
+Tek sunucuda Docker Compose (`docker-compose.yml`): web (nginx) + api, yalnız `127.0.0.1:4100`; HTTPS'i sunucudaki ortak Caddy verir. Güncelleme: `git pull --ff-only && docker compose up -d --build`.
+
+---
+
 ## Önemli Notlar
 
 - AI avatar **birinci şahıs** konuşur: "Ben Buğra..." — sistem prompt'u bu şekilde kurulu, değiştirme.
 - ChromaDB elle yeniden kurulmak zorunda değil: knowledge.json, doküman üretim mantığı veya embedding modeli değişince backend ilk istekte indeksi kendisi yeniler. Zorla kurmak/incelemek için `python build_knowledge_base.py --force` / `--show`.
-- Groq limitleri dardır (qwen3.8-27b: 8K TPM, 200K TPD); prompt'un sabit kısmı (kurallar + profil) başta, değişken kısmı sonda tutulur — bu sıralamayı bozma (gpt-oss modellerinde önbellek isabeti sağlar).
+- Prompt'un sabit kısmı (kurallar + profil) başta, değişken kısmı sonda tutulur — bu sıralamayı bozma (önbellek destekleyen servislerde isabet sağlar).
 - 3D animasyonların renk/hız değişkenleri AI durumuna (konuşma, bekleme vb.) göre dinamik — Zustand store üzerinden yönetiliyor.

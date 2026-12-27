@@ -62,15 +62,15 @@ def build_pipeline(with_llm: bool):
     import config as C
     from rag.embeddings import SentenceTransformerEmbeddings
     from rag.index import KnowledgeIndex
-    from rag.pipeline import ChatPipeline, GroqChain, PipelineSettings
+    from rag.pipeline import ChatPipeline, LlmChain, PipelineSettings
 
     index = KnowledgeIndex(C.KNOWLEDGE_JSON_PATH, C.CHROMA_PERSIST_DIR, C.CHROMA_COLLECTION_NAME,
                            SentenceTransformerEmbeddings(C.LOCAL_EMBEDDING_MODEL),
                            C.LOCAL_EMBEDDING_MODEL)
     chain = None
     if with_llm:
-        chain = GroqChain(C.GROQ_API_KEY, [C.CHAT_MODEL, *C.CHAT_MODEL_FALLBACKS],
-                          C.LLM_TEMPERATURE, C.LLM_MAX_TOKENS, C.LLM_MODEL_OPTIONS)
+        chain = LlmChain(C.LLM_BASE_URL, C.LLM_API_KEY, [C.CHAT_MODEL, *C.CHAT_MODEL_FALLBACKS],
+                         C.LLM_TEMPERATURE, C.LLM_MAX_TOKENS, C.LLM_TIMEOUT_S)
     settings = PipelineSettings(
         system_prompt=C.SYSTEM_PROMPT, max_history_turns=C.MAX_HISTORY_TURNS,
         max_search_records=C.MAX_SEARCH_RECORDS, max_pinned_records=C.MAX_PINNED_RECORDS,

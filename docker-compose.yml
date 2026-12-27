@@ -1,0 +1,23 @@
+# Sitenin tamamı tek sunucuda: web (nginx + derlenmiş frontend) ve api (klon servisi).
+# Yalnız 127.0.0.1:4100 dinlenir; HTTPS'i öndeki Caddy sağlar.
+name: portfolyo
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: deploy/web.Dockerfile
+    ports:
+      - "127.0.0.1:4100:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+  api:
+    build: .
+    env_file: .env
+    environment:
+      # Embedding modeli imajın içinde; açılışta Hugging Face'e bağlanmaya çalışma
+      HF_HUB_OFFLINE: "1"
+    mem_limit: 2g
+    restart: unless-stopped

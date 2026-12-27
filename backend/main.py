@@ -16,8 +16,8 @@ logging.basicConfig(level=logging.ERROR, stream=sys.stderr)
 logger = logging.getLogger(__name__)
 
 from config import (
-    GROQ_API_KEY, CHROMA_PERSIST_DIR, CHROMA_COLLECTION_NAME, KNOWLEDGE_JSON_PATH,
-    LOCAL_EMBEDDING_MODEL, CHAT_MODEL, CHAT_MODEL_FALLBACKS, LLM_MODEL_OPTIONS,
+    LLM_BASE_URL, LLM_API_KEY, CHROMA_PERSIST_DIR, CHROMA_COLLECTION_NAME, KNOWLEDGE_JSON_PATH,
+    LOCAL_EMBEDDING_MODEL, CHAT_MODEL, CHAT_MODEL_FALLBACKS, LLM_TIMEOUT_S,
     LLM_TEMPERATURE, LLM_MAX_TOKENS, MAX_HISTORY_TURNS, MAX_SEARCH_RECORDS,
     MAX_PINNED_RECORDS, DENSE_OOD_THRESHOLD, DENSE_MARGIN, SYSTEM_PROMPT, ALLOWED_ORIGINS,
 )
@@ -42,7 +42,7 @@ app.add_middleware(
 try:
     from rag.embeddings import SentenceTransformerEmbeddings
     from rag.index import KnowledgeIndex
-    from rag.pipeline import ChatPipeline, GroqChain, PipelineSettings
+    from rag.pipeline import ChatPipeline, LlmChain, PipelineSettings
 
     _index = KnowledgeIndex(
         kb_path=KNOWLEDGE_JSON_PATH,
@@ -63,12 +63,13 @@ try:
             dense_ood_threshold=DENSE_OOD_THRESHOLD,
             dense_margin=DENSE_MARGIN,
         ),
-        llm_chain=GroqChain(
-            api_key=GROQ_API_KEY,
+        llm_chain=LlmChain(
+            base_url=LLM_BASE_URL,
+            api_key=LLM_API_KEY,
             models=[CHAT_MODEL, *CHAT_MODEL_FALLBACKS],
             temperature=LLM_TEMPERATURE,
             max_tokens=LLM_MAX_TOKENS,
-            model_options=LLM_MODEL_OPTIONS,
+            timeout=LLM_TIMEOUT_S,
         ),
     )
 except Exception as _init_err:

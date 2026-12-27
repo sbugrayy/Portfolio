@@ -380,35 +380,28 @@ class ChatPipeline:
 
 
 # ── LLM zinciri (birincil model + yedekler) ──────────────────────────
-class GroqChain:
-    """Sırayla modelleri dener: model kaldırılırsa (model_not_found), oran sınırına
-    takılırsa (429) veya zaman aşımı olursa bir sonrakine geçer. Groq'ta oran
-    sınırları model başınadır; yedek model bu yüzden gerçek bir B planıdır."""
+class LlmChain:
+    """OpenAI uyumlu bir API'de sırayla modelleri dener: model kaldırılırsa, oran
+    sınırına takılırsa (429) veya zaman aşımı olursa bir sonrakine geçer."""
 
-    def __init__(self, api_key: str, models: list[str], temperature: float, max_tokens: int,
-                 model_options: dict[str, dict] | None = None, timeout: float = 30.0):
-        self.api_key = api_key
+    def __init__(self, base_url: str, api_key: str | None, models: list[str],
+                 temperature: float, max_tokens: int, timeout: float = 90.0):
+        from openai import OpenAI
         self.models = [m for i, m in enumerate(models) if m and m not in models[:i]]
         self.temperature = temperature
         self.max_tokens = max_tokens
-        self.model_options = model_options or {}
-        self.timeout = timeout
-        self._clients: dict = {}
-
-    def _client(self, model: str):
-        if model not in self._clients:
-            from langchain_groq import ChatGroq
-            kwargs = dict(model=model, groq_api_key=self.api_key, temperature=self.temperature,
-                          max_tokens=self.max_tokens, max_retries=1, timeout=self.timeout)
-            kwargs.update(self.model_options.get(model, {}))   # model özel ayarlar öncelikli
-            self._clients[model] = ChatGroq(**kwargs)
-        return self._clients[model]
+        # Anahtar yokken servis yine açılır; sohbet istekleri kimlik hatasıyla düşer
+        self.client = OpenAI(base_url=base_url, api_key=api_key or "eksik",
+                             timeout=timeout, max_retries=0)
 
     def generate(self, messages: list[dict]) -> tuple[str, str]:
         last_exc: Exception | None = None
         for model in self.models:
             try:
-                text = clean_answer(self._client(model).invoke(messages).content)
+                res = self.client.chat.completions.create(
+                    model=model, messages=messages,
+                    temperature=self.temperature, max_tokens=self.max_tokens)
+                text = clean_answer(res.choices[0].message.content)
                 if text:
                     return text, model
                 last_exc = RuntimeError("boş cevap")

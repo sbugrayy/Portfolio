@@ -4,9 +4,10 @@ from dotenv import load_dotenv
 
 load_dotenv(dotenv_path=os.path.join(os.path.dirname(__file__), '..', '.env'), override=True)
 
-# Groq API anahtarı (.env dosyasından okunur, asla loga yazılmaz)
-GROQ_API_KEY = os.getenv("GROQ_API_KEY")
-
+# LLM servisi: OpenAI uyumlu herhangi bir API (varsayılan: Evren).
+# Anahtar .env dosyasından okunur, asla loga yazılmaz.
+LLM_BASE_URL = os.getenv("LLM_BASE_URL", "https://evren-llmapi.ssyz.org.tr/v1")
+LLM_API_KEY = os.getenv("LLM_API_KEY")
 
 # knowledge.json dosyasının yolu
 KNOWLEDGE_JSON_PATH = os.path.join(os.path.dirname(__file__), "data", "knowledge.json")
@@ -28,21 +29,14 @@ EMBEDDING_PROVIDER = os.getenv("EMBEDDING_PROVIDER", "local")
 # (parmak izi model adını da içerir). Önek/talimat ayarları rag/embeddings.py'de.
 LOCAL_EMBEDDING_MODEL = os.getenv("LOCAL_EMBEDDING_MODEL", "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2")
 
-# Chat modeli (Groq üzerinden) ve sırayla denenecek yedekler (virgülle ayrılmış).
-# Model kaldırılırsa (model_not_found), oran sınırına takılırsa (429) veya zaman aşımında
-# sıradakine geçilir. Groq'ta oran sınırları model başına olduğundan yedek gerçek bir B planıdır.
-CHAT_MODEL = os.getenv("CHAT_MODEL", "qwen/qwen3.8-27b")
+# Chat modeli ve sırayla denenecek yedekler (virgülle ayrılmış). Model kaldırılırsa,
+# oran sınırına takılırsa (429) veya zaman aşımında sıradakine geçilir.
+CHAT_MODEL = os.getenv("CHAT_MODEL", "gemma-4-31b")
 CHAT_MODEL_FALLBACKS = [m.strip() for m in os.getenv(
-    "CHAT_MODEL_FALLBACKS", "openai/gpt-oss-120b,openai/gpt-oss-20b").split(",") if m.strip()]
+    "CHAT_MODEL_FALLBACKS", "qwen3-vl-30b").split(",") if m.strip()]
 
-# Modele özel ek parametreler (ChatGroq'a aynen geçer, genel ayarları ezer).
-# qwen3.8: düşünme modu kapalı → <think> yok, token bütçesi cevaba gider.
-# gpt-oss: düşünme kapatılamaz; düşük efor + düşünme token'ları için ek pay.
-LLM_MODEL_OPTIONS: dict[str, dict] = {
-    "qwen/qwen3.8-27b": {"reasoning_effort": "none"},
-    "openai/gpt-oss-120b": {"reasoning_effort": "low", "max_tokens": 1500},
-    "openai/gpt-oss-20b": {"reasoning_effort": "low", "max_tokens": 1500},
-}
+# Tek bir model denemesinin süre sınırı (saniye)
+LLM_TIMEOUT_S = float(os.getenv("LLM_TIMEOUT_S", "90"))
 
 # Olgusal, kaynağa bağlı cevaplar için düşük sıcaklık
 LLM_TEMPERATURE = float(os.getenv("LLM_TEMPERATURE", "0.3"))
@@ -69,8 +63,8 @@ ALLOWED_ORIGINS = [
 ]
 
 # LLM sistem prompt şablonu. Sabit kısım (kurallar + profil) başta, isteğe göre değişen kısım
-# (tarih, cevap dili, detaylar) sonda: önbellekleme destekleyen modellerde (Groq: gpt-oss) ortak
-# önek önbelleğe alınır ve oran sınırına sayılmaz. {profile}, {today}, {answer_language},
+# (tarih, cevap dili, detaylar) sonda: önbellekleme destekleyen servislerde ortak
+# önek önbelleğe alınır. {profile}, {today}, {answer_language},
 # {details} kod tarafından doldurulur. Avatar her zaman birinci şahıs konuşur ("Ben Buğra…").
 SYSTEM_PROMPT = """Sen Buğra Yıldırım'ın dijital klonusun; portfolyo sitesindeki ziyaretçilerle Buğra'nın ağzından, birinci şahıs ("ben") konuşursun.
 

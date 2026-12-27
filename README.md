@@ -4,7 +4,7 @@
 
 A futuristic, RAG-powered AI avatar portfolio. Instead of scrolling through a static page, visitors have a real conversation with my digital clone, backed by a knowledge base built from my actual experience.
 
-**Live:** [bugrayildirim.vercel.app](https://bugrayildirim.vercel.app)
+**Live:** [bugrayildirim.tr](https://bugrayildirim.tr)
 
 ---
 
@@ -25,21 +25,23 @@ A futuristic, RAG-powered AI avatar portfolio. Instead of scrolling through a st
 ## Architecture
 
 ```
-┌─────────────────────────────────────┐
-│  Frontend — Vercel                  │
+https://bugrayildirim.tr
+        │  Caddy (HTTPS)
+┌───────▼─────────────────────────────┐
+│  web — nginx (Docker)               │
 │  React + Vite + Three.js + Tone.js  │
-│  bugrayildirim.vercel.app           │
-└────────────────┬────────────────────┘
-                 │ POST /chat
-┌────────────────▼────────────────────┐
-│  Backend — Hugging Face Spaces      │
-│  FastAPI + LangChain + ChromaDB     │
-│  bugrayildirim-portfolio-api.hf.space│
-└─────────────────────────────────────┘
+└───────┬─────────────────────────────┘
+        │ /api/*
+┌───────▼─────────────────────────────┐
+│  api — FastAPI (Docker)             │
+│  LangChain + ChromaDB + embeddings  │
+└───────┬─────────────────────────────┘
+        │ OpenAI-compatible API
+     Evren (gemma-4-31b)
 ```
 
 **RAG Pipeline:**
-`knowledge.json` → record-level documents + always-on profile digest → entity / intent pinning + hybrid retrieval (multilingual embeddings in ChromaDB + BM25, fused with RRF) → Groq (qwen3.8-27b, with gpt-oss fallbacks) → grounded first-person answer + source cards
+`knowledge.json` → record-level documents + always-on profile digest → entity / intent pinning + hybrid retrieval (multilingual embeddings in ChromaDB + BM25, fused with RRF) → LLM (Evren, gemma-4-31b with a fallback model) → grounded first-person answer + source cards
 
 - **Never stale:** the index stores a fingerprint of the compiled documents and the embedding model; when `knowledge.json` changes, the backend rebuilds it on the next request.
 - **No orphan chunks:** every project / role / degree is one self-contained document, so details are never separated from the record they belong to.
@@ -59,9 +61,9 @@ A futuristic, RAG-powered AI avatar portfolio. Instead of scrolling through a st
 | Audio | Tone.js (procedural 4-stem music) |
 | State | Zustand |
 | Backend | Python, FastAPI, Uvicorn |
-| AI / RAG | LangChain, ChromaDB + BM25 hybrid retrieval, Groq API (qwen3.8-27b → gpt-oss fallbacks) |
+| AI / RAG | LangChain, ChromaDB + BM25 hybrid retrieval, any OpenAI-compatible LLM API (default: Evren, gemma-4-31b) |
 | Embeddings | sentence-transformers (multilingual, configurable via `LOCAL_EMBEDDING_MODEL`) |
-| Deployment | Vercel (frontend), Hugging Face Spaces Docker (backend) |
+| Deployment | Docker Compose on a single server, behind Caddy |
 
 ---
 
@@ -70,7 +72,7 @@ A futuristic, RAG-powered AI avatar portfolio. Instead of scrolling through a st
 ### Prerequisites
 - Node.js 18+
 - Python 3.11+
-- Groq API key → [console.groq.com](https://console.groq.com)
+- API key for an OpenAI-compatible LLM service (default: Evren; set `LLM_BASE_URL` for another)
 
 ### 1. Clone & configure
 
@@ -81,7 +83,7 @@ cd Portfolio
 
 Create `.env` in the root:
 ```env
-GROQ_API_KEY=your_key_here
+LLM_API_KEY=your_key_here
 ```
 
 ### 2. Backend
@@ -104,6 +106,19 @@ cd frontend
 npm install
 npm run dev   # http://localhost:5173
 ```
+
+---
+
+## Self-hosted deployment (Docker)
+
+`docker-compose.yml` runs the whole site on one server: nginx serves the built frontend and forwards `/api/*` to the backend, so no CORS setup is needed.
+
+```bash
+cp .env.example .env            # set LLM_API_KEY
+docker compose up -d --build    # http://127.0.0.1:4100
+```
+
+It listens on `127.0.0.1` only; put an HTTPS reverse proxy (e.g. Caddy) in front of it. To update: `git pull --ff-only && docker compose up -d --build`.
 
 ---
 
@@ -135,7 +150,7 @@ Edit `backend/data/knowledge.json` — the running backend picks up the change a
 cd backend
 python build_knowledge_base.py --show   # inspect the compiled documents and profile digest
 python eval/run_eval.py                 # retrieval regression check (offline, free)
-python eval/run_eval.py --e2e           # + real LLM answers checked against rules (uses Groq quota)
+python eval/run_eval.py --e2e           # + real LLM answers checked against rules (uses LLM quota)
 ```
 
 ---
