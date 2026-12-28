@@ -353,14 +353,15 @@
         "diabetes",
         "celiac"
       ],
-      "short_description": "Diyabet ve çölyak hastaları için yapay zeka destekli mobil sağlık asistanı.",
-      "long_description": "Flutter, Firebase, Gemini AI ve OpenFoodFacts entegrasyonuyla geliştirilen kişiselleştirilmiş beslenme riski değerlendirmesi sunan mobil sağlık uygulamasıdır. Yapay zeka destekli karar servisi ile gerçek zamanlı içerik analizi, kalori ve karbonhidrat tahmini yapılmaktadır. Global temalı AppJam Hackathon'da 2.'lik ödülü kazanmıştır. Barkod okutarak ürün içeriği sorgulama ve Gemini ile fotoğraftan yemek analizi özellikleri vardır; 10Byte takımıyla geliştirdik.",
+      "short_description": "Diyabet ve çölyak hastaları için yapay zeka destekli Android sağlık asistanı.",
+      "long_description": "Flutter, Firebase, Gemini AI ve OpenFoodFacts entegrasyonuyla geliştirilen kişiselleştirilmiş beslenme riski değerlendirmesi sunan mobil sağlık uygulamasıdır. Yapay zeka destekli karar servisi ile gerçek zamanlı içerik analizi, kalori ve karbonhidrat tahmini yapılmaktadır. Global temalı AppJam Hackathon'da 2.'lik ödülü kazanmıştır. Barkod okutarak ürün içeriği sorgulama ve Gemini ile fotoğraftan yemek analizi özellikleri vardır; 10Byte takımıyla geliştirdik. Flutter ile yazıldı ama yalnız Android için hazırlandı; iOS sürümü yok.",
       "stack": [
         "Flutter",
         "Firebase",
         "Gemini AI",
         "OpenFoodFacts",
-        "Dart"
+        "Dart",
+        "Android"
       ],
       "tags": [
         "Flutter",
@@ -374,8 +375,8 @@
       "site": {
         "short": "Sağlık AI Asistanı",
         "short_en": "Health AI Assistant",
-        "description": "Diyabet ve çölyak hastaları için Flutter & Gemini tabanlı sağlık uygulaması. AppJam'25 — 2. liği",
-        "description_en": "Flutter & Gemini-based health app for diabetes and celiac patients. AppJam'25 — 2nd place.",
+        "description": "Diyabet ve çölyak hastaları için Flutter & Gemini tabanlı Android sağlık uygulaması. AppJam'25 — 2. liği",
+        "description_en": "Flutter & Gemini-based Android health app for diabetes and celiac patients. AppJam'25 — 2nd place.",
         "stack": [
           "Flutter",
           "Firebase",
@@ -587,7 +588,7 @@
         "qibla"
       ],
       "short_description": "Diyanet ile uyumlu ilçe bazlı namaz vakitleri ve kıble pusulası sunan Android uygulaması.",
-      "long_description": "Flutter ile geliştirdiğim Android telefon uygulaması. İlçe bazında Diyanet ile uyumlu namaz vakitlerini gösterir, 30 günlük vakti önbelleğe alıp internet yokken de çalışır. Kalan süre kalıcı bildirimde canlı geri sayımla görünür; kıble pusulası manyetik sapmaya göre düzeltilir. Kodu agent-orchestra ile kurduğum Claude Code + Antigravity düzeniyle yazdım (Ekim 2026).",
+      "long_description": "Flutter ile geliştirdiğim Android telefon uygulaması. İlçe bazında Diyanet ile uyumlu namaz vakitlerini gösterir, 30 günlük vakti önbelleğe alıp internet yokken de çalışır. Kalan süre kalıcı bildirimde canlı geri sayımla görünür; kıble pusulası manyetik sapmaya göre düzeltilir. Kodu agent-orchestra ile kurduğum Claude Code + Antigravity düzeniyle yazdım (Ekim 2026). iOS sürümü yok.",
       "stack": [
         "Flutter",
         "Dart",

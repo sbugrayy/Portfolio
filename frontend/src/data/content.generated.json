@@ -602,8 +602,8 @@
       "download": "",
       "short": "Sağlık AI Asistanı",
       "short_en": "Health AI Assistant",
-      "description": "Diyabet ve çölyak hastaları için Flutter & Gemini tabanlı sağlık uygulaması. AppJam'25 — 2. liği",
-      "description_en": "Flutter & Gemini-based health app for diabetes and celiac patients. AppJam'25 — 2nd place.",
+      "description": "Diyabet ve çölyak hastaları için Flutter & Gemini tabanlı Android sağlık uygulaması. AppJam'25 — 2. liği",
+      "description_en": "Flutter & Gemini-based Android health app for diabetes and celiac patients. AppJam'25 — 2nd place.",
       "stack": [
         "Flutter",
         "Firebase",

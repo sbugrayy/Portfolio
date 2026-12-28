@@ -1262,7 +1262,9 @@
     "Vakit"
    ]
   ],
-  "must_not_include": [],
+  "must_not_include": [
+   "hem Android hem"
+  ],
   "notes": ""
  },
  {
@@ -1367,5 +1369,23 @@
    "hedefliyorum"
   ],
   "notes": ""
+ },
+ {
+  "id": "new09",
+  "category": "project_detail",
+  "lang": "tr",
+  "query": "Sağlıkla iOS'ta da çalışıyor mu?",
+  "gold_records": [
+   "project:Sağlıkla"
+  ],
+  "must_include_any": [
+   [
+    "Android"
+   ]
+  ],
+  "must_not_include": [
+   "hem Android hem"
+  ],
+  "notes": "Flutter ile yazıldı ama yalnız Android (Buğra, 2026-12-28)."
  }
 ]
