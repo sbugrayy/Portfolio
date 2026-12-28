@@ -41,11 +41,11 @@ const useStore = create((set) => ({
       };
     }),
 
-  /** Typing efekti için belirli bir mesajın displayText'ini günceller. */
-  updateMessageDisplay: (msgId, displayText) =>
+  /** Belirli bir mesajın alanlarını (text, displayText) günceller. */
+  updateMessage: (msgId, patch) =>
     set((state) => ({
       messages: state.messages.map((m) =>
-        m.id === msgId ? { ...m, displayText } : m
+        m.id === msgId ? { ...m, ...patch } : m
       ),
     })),
 

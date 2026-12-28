@@ -12,13 +12,14 @@ notları eklenir; bu sayede model kullanmadığım bir teknoloji için proje uyd
 
 import logging
 import re
+from collections.abc import Iterator
 from dataclasses import dataclass, field
 from datetime import date
 
 from langchain_core.documents import Document
 
 from .index import Hit, KnowledgeIndex, KnowledgeSnapshot
-from .knowledge import Entity, TechUsage, describe_tech, match_entities, match_techs
+from .knowledge import Entity, TechUsage, describe_tech, match_entities, match_techs, unknown_techs
 from .textnorm import fold, tokens
 
 logger = logging.getLogger(__name__)
@@ -67,16 +68,23 @@ hangisi hangisinde these those them they
 
 
 # Niyeti belli soruları embedding'e bırakmadan ilgili kayda sabitler (katlanmış metinde aranır).
-# (desen, kayıt anahtarı, istisna deseni) — "@current" = devam eden ilk deneyim kaydı.
+# (desen, kayıt anahtarı, istisna deseni) — "@current" = devam eden ilk deneyim kaydı,
+# "@category:x" = sitedeki kategorisi x olan projeler.
+# "Telefon uygulaması / mail gönderen proje yaptın mı?" bir iletişim sorusu değil, iş sorusudur
+_BUILD_WORDS = re.compile(r"uygulama|\bapps?\b|application|yaptin|yapmis|yapti|gelistir|gonderen|"
+                          r"gonderim|proje|project|\bbuil|develop|\bmade\b")
+_CODING_WORDS = re.compile(r"program|\bkod|\bcod(e|ing)\b|yazilim")
 _INTENT_PINS: list[tuple[re.Pattern, str, re.Pattern | None]] = [
     (re.compile(r"kendin(i|den|le)|kimsin|tanit|introduce|yourself|who are you|guclu yon|"
                 r"strong|strength|neden seni|why should|why hire|ise almali|uzmanlik|expertise|"
                 r"specializ|zayif yon|weakness"), "about", None),
     (re.compile(r"iletisim|ulasabil|ulasayim|sana ulas|size ulas|e-?posta|mail|linkedin|"
                 r"telefon|numaran|phone|contact|reach you|sosyal medya|social media|youtube|"
-                r"medium hesab|github hesab|github profil|github adres|your github"), "contact", None),
+                r"medium hesab|github hesab|github profil|github adres|your github"), "contact", _BUILD_WORDS),
+    (re.compile(r"mobil|telefon uygulama|telefona uygulama|phone app|\bandroid\b|\bios\b"),
+     "@category:mobile", None),
     (re.compile(r"\bdil(ler|leri|lerin|in|i)?\b|ingilizce|english level|languages? do you|"
-                r"speak|yabanci dil"), "languages", re.compile(r"programla|programming|kodla|coding")),
+                r"speak|yabanci dil"), "languages", _CODING_WORDS),
     (re.compile(r"sertifika|certific|katilim belge"), "certifications", None),
     (re.compile(r"\bsu ?an\b|\bsimdi\b|halen|currently|current (job|role|position)|right now|"
                 r"nerede calis|nerde calis|where do you work|where are you working"), "@current", None),
@@ -89,6 +97,10 @@ _AGG_QUANT = re.compile(r"\b(hangi|hangileri|neler|nelerdir|tum|tumu|butun|kac|t
                         r"list|all|which|what|how many|so far)\b")
 _AGG_NOUN = re.compile(r"\b(proje|project|oyun|game|sirket|compan|deneyim|experience|rol|role|"
                        r"odul|award|derece|yarisma|competition|hackathon|calistin|worked)")
+
+
+# Konuşulan dil mi programlama dili mi olduğu belirsiz sorular ("Hangi dilleri biliyorsun?")
+_SPOKEN_WORDS = re.compile(r"konus|speak|spoken|yabanci|ingilizce|english|turkce|turkish|seviye|level")
 
 
 def is_aggregate(folded_query: str) -> bool:
@@ -144,6 +156,48 @@ def clean_answer(text: str) -> str:
     text = _PHONE_RE.sub("[telefon numarası paylaşılmıyor]", text)
     text = re.sub(r"\n{3,}", "\n\n", text)
     return text.strip()
+
+
+class StreamCleaner:
+    """Akan ham metni clean_answer ile aynı kurallarla temizleyip yalnız yeni kısmı verir.
+
+    Henüz tamamlanmamış olabilecek uç (yarım kelime, kapanmamış **, `, [ ya da < ve telefon
+    numarası olabilecek rakam dizisi) bekletilir; bu yüzden Markdown ya da numara hiç sızmaz.
+    """
+
+    _DIGIT_TAIL = re.compile(r"[\d\s()+.\-]+$")
+
+    def __init__(self) -> None:
+        self.raw = ""
+        self.sent = ""
+
+    def feed(self, delta: str) -> str:
+        self.raw += delta
+        cleaned = clean_answer(self._stable_prefix())
+        if not cleaned.startswith(self.sent):
+            return ""            # sonraki parça ya da "done" düzeltir
+        new, self.sent = cleaned[len(self.sent):], cleaned
+        return new
+
+    def _stable_prefix(self) -> str:
+        text = self.raw[: max(self.raw.rfind(" "), self.raw.rfind("\n")) + 1]
+        text = self._DIGIT_TAIL.sub("", text)
+        start = text.rfind("\n") + 1
+        line = text[start:]
+        cut = 0 if re.fullmatch(r"\s*[-*+#]+", line) else len(line)   # yalnız madde/başlık işareti
+        for mark in ("**", "__", "`"):
+            if line.count(mark) % 2:
+                cut = min(cut, line.rfind(mark))
+        # Tek yıldız: satır başındaki madde işareti dışında açık kalan italik
+        singles = [m.start() for m in re.finditer(r"(?<!\*)\*(?!\*)", line)
+                   if line[: m.start()].strip() or line[m.end(): m.end() + 1].strip()]
+        if len(singles) % 2:
+            cut = min(cut, singles[-1])
+        if line.rfind("[") > line.rfind(")"):
+            cut = min(cut, line.rfind("["))
+        if line.rfind("<") > line.rfind(">"):
+            cut = min(cut, line.rfind("<"))
+        return text[: start + cut]
 
 
 # ── Veri yapıları ────────────────────────────────────────────────────
@@ -252,11 +306,8 @@ class ChatPipeline:
 
         if not smalltalk:
             for key in intents:
-                if key == "@current":
-                    key = next((d.metadata["record_key"] for d in snap.docs
-                                if d.metadata["source_type"] == "experience"
-                                and "halen devam" in d.page_content), "")
-                add(snap.by_key.get(key), "niyet")
+                for record_key in self._intent_records(key, snap):
+                    add(snap.by_key.get(record_key), "niyet")
 
         for tech in techs:
             if 0 < len(tech.projects) <= self.s.tech_pin_max_usages:
@@ -276,11 +327,29 @@ class ChatPipeline:
                 # Değerlendirme/genel sorularda ("neden seni seçelim?") en zengin özet kayıt
                 add(snap.by_key.get("about"), "varsayılan")
 
+        notes = [] if smalltalk else unknown_techs(q_fold, snap.tech_usage, snap.docs)
+        if "languages" in intents and not _SPOKEN_WORDS.search(q_fold):
+            notes.append("Soru konuşulan dilleri de programlama dillerini de kastediyor olabilir: "
+                         "ikisini de kısaca söyle.")
         records = self._fit_budget(records)
         messages = self._build_messages(query, history, language, smalltalk, aggregate, techs,
-                                        records, snap, today or date.today())
+                                        records, snap, today or date.today(), notes)
         return PreparedTurn(query, language, smalltalk, followup, retrieval_query, pinned,
                             techs, records, messages, snap, hits, aggregate)
+
+    @staticmethod
+    def _intent_records(key: str, snap: KnowledgeSnapshot) -> list[str]:
+        if key == "@current":
+            # Devam eden rol + hakkımda (biten işler orada tarihiyle yazar)
+            current = next((d.metadata["record_key"] for d in snap.docs
+                            if d.metadata["source_type"] == "experience"
+                            and "halen devam" in d.page_content), "")
+            return [current, "about"]
+        if key.startswith("@category:"):
+            category = key.split(":", 1)[1]
+            return [d.metadata["record_key"] for d in snap.docs
+                    if d.metadata.get("category") == category]
+        return [key]
 
     def _gate(self, hits: list[Hit], anchored: bool) -> list[Hit]:
         """Alaka kapısı: alan dışı sorularda hiç kayıt seçme, zayıf adayları ele.
@@ -311,7 +380,7 @@ class ChatPipeline:
         return kept
 
     def _build_messages(self, query, history, language, smalltalk, aggregate, techs, records,
-                        snap, today) -> list[dict]:
+                        snap, today, notes=()) -> list[dict]:
         blocks = []
         for i, r in enumerate(records, 1):
             m = r.doc.metadata
@@ -321,6 +390,8 @@ class ChatPipeline:
             blocks.append("<teknoloji_kullanımı>\n"
                           + "\n".join(describe_tech(t) for t in techs)
                           + "\n</teknoloji_kullanımı>")
+        if notes:
+            blocks.append("<notlar>\n" + "\n".join(notes) + "\n</notlar>")
         if aggregate:
             blocks.append("(Toplu bir soru: cevabı <profil>'deki ilgili listenin tamamından kur; "
                           "toplam sayıyı ve her öğeyi kısa bir somut detayla ver.)")
@@ -347,8 +418,28 @@ class ChatPipeline:
     # 2) Uçtan uca cevap
     def answer(self, query: str, history: list[dict], ui_lang: str | None = None) -> dict:
         prepared = self.prepare(query, history, ui_lang)
-        raw, model = self.llm_chain.generate(prepared.messages)
-        answer = clean_answer(raw)
+        answer, model = self.llm_chain.generate(prepared.messages)
+        return self._result(answer, model, prepared)
+
+    def stream(self, query: str, history: list[dict], ui_lang: str | None = None) -> Iterator[dict]:
+        """Cevabı yazıldıkça verir:
+          {"type": "delta", "text"}  temizlenmiş yeni parça
+          {"type": "reset"}          model yarıda düştü, yedek model baştan yazıyor
+          {"type": "done", "answer", "sources", "stem_hint"}  kesin son hâl
+        """
+        prepared = self.prepare(query, history, ui_lang)
+        cleaner, model = StreamCleaner(), ""
+        for attempt_model, delta in self.llm_chain.stream(prepared.messages):
+            if model and attempt_model != model:
+                cleaner = StreamCleaner()
+                yield {"type": "reset"}
+            model = attempt_model
+            if text := cleaner.feed(delta):
+                yield {"type": "delta", "text": text}
+        result = self._result(clean_answer(cleaner.raw), model, prepared)
+        yield {"type": "done", **{k: result[k] for k in ("answer", "sources", "stem_hint")}}
+
+    def _result(self, answer: str, model: str, prepared: PreparedTurn) -> dict:
         sources = self.sources_for(answer, prepared)
         if sources:
             stem = "bass"
@@ -374,6 +465,7 @@ class ChatPipeline:
                 "project_name": meta.get("project_name"),
                 "source_type": "project",
                 "github": meta.get("github") or None,
+                "url": meta.get("url") or None,
                 "tags": [t.strip() for t in meta.get("tags", "").split(",") if t.strip()],
             })
         return cards
@@ -394,16 +486,39 @@ class LlmChain:
         self.client = OpenAI(base_url=base_url, api_key=api_key or "eksik",
                              timeout=timeout, max_retries=0)
 
+    def _create(self, model: str, messages: list[dict], **extra):
+        """Düşünme (thinking) kapalı istek atar: açıkken model cevap sınırını iç düşünmeye
+        harcayıp boş ya da yarım cevap verebiliyor. Bu ayarı tanımayan modelde ayarsız dener."""
+        from openai import BadRequestError
+        request = dict(model=model, messages=messages, temperature=self.temperature,
+                       max_tokens=self.max_tokens, **extra)
+        try:
+            return self.client.chat.completions.create(
+                **request, extra_body={"chat_template_kwargs": {"enable_thinking": False}})
+        except BadRequestError:
+            return self.client.chat.completions.create(**request)
+
     def generate(self, messages: list[dict]) -> tuple[str, str]:
+        text, answered_by = "", ""
+        for model, delta in self.stream(messages):
+            text = delta if model != answered_by else text + delta
+            answered_by = model
+        return clean_answer(text), answered_by
+
+    def stream(self, messages: list[dict]) -> Iterator[tuple[str, str]]:
+        """(model, metin parçası) üretir. Model boş dönerse ya da yarıda hata verirse sıradaki
+        model baştan başlar; çağıran bunu model adının değişmesinden anlar."""
         last_exc: Exception | None = None
         for model in self.models:
+            raw = ""
             try:
-                res = self.client.chat.completions.create(
-                    model=model, messages=messages,
-                    temperature=self.temperature, max_tokens=self.max_tokens)
-                text = clean_answer(res.choices[0].message.content)
-                if text:
-                    return text, model
+                for chunk in self._create(model, messages, stream=True):
+                    delta = chunk.choices[0].delta.content if chunk.choices else None
+                    if delta:
+                        raw += delta
+                        yield model, delta
+                if clean_answer(raw):
+                    return
                 last_exc = RuntimeError("boş cevap")
             except Exception as exc:  # noqa: BLE001 — bir sonraki modeli dene
                 last_exc = exc

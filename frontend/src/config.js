@@ -5,8 +5,12 @@
 // Backend API URL'i (geliştirmede localhost, prod'da Railway/Render)
 export const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
 
-// Typing efekti hızı (ms cinsinden, karakter başına)
+// Typing efekti: her adımda en az 1 karakter; metin birikince adım büyür, yazı akışa yetişir
 export const TYPING_SPEED_MS = 28;
+export const TYPING_CATCHUP_STEPS = 45;
+
+// "Düşünüyor" animasyonunun en kısa süresi (ms)
+export const MIN_THINKING_MS = 1000;
 
 // Typing bittikten sonra idle'a dönüş bekleme süresi (ms)
 export const IDLE_TIMEOUT_MS = 8000;

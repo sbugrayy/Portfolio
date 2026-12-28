@@ -11,6 +11,7 @@ portfolyo/
 ├── frontend/
 │   └── src/
 │       ├── assets/          # Görseller, fontlar, statik dosyalar
+│       ├── data/            # content.generated.json (ÜRETİLİR, elle düzenleme) + portfolio.js
 │       ├── components/      # React bileşenleri (PascalCase.jsx)
 │       ├── store/           # Zustand state yönetimi
 │       ├── styles/          # Global CSS ve CSS Modules (.module.css)
@@ -28,7 +29,9 @@ portfolyo/
     ├── eval/
     │   ├── golden_set.json  # regresyon test soruları (beklenen kayıtlar + olgular)
     │   └── run_eval.py      # retrieval (çevrimdışı) ve uçtan uca (--e2e) değerlendirme
-    ├── main.py              # FastAPI giriş noktası, /chat endpoint burada
+    ├── tests/               # çevrimdışı birim testleri (python -m unittest discover tests)
+    ├── ratelimit.py         # ziyaretçi başına ve site geneli soru sınırı
+    ├── main.py              # FastAPI giriş noktası, /chat ve /chat/stream (SSE) burada
     ├── config.py            # Ortam değişkenleri, RAG ayarları ve SYSTEM_PROMPT
     └── build_knowledge_base.py  # İndeksi kurar/inceler (--force, --show)
 ```
@@ -39,7 +42,7 @@ portfolyo/
 2. **Sabitleme** — soruda adı/alias'ı geçen proje/şirket/okul, niyet kalıpları (iletişim, diller, "şu an nerede…") ve takip sorularında önceki turun varlıkları doğrudan bağlama eklenir.
 3. **Hibrit arama** — anlamsal (Chroma) + BM25, RRF ile birleştirilir; alaka kapısı alan dışı sorularda kayıt seçmez.
 4. **Teknoloji haritası** — "X kullandın mı?" sorularında X'i kullanan proje/roller deterministik olarak verilir (uydurmayı engeller).
-5. **LLM zinciri** (OpenAI uyumlu API, varsayılan Evren) — `CHAT_MODEL` başarısız olursa (model kaldırıldı / 429 / zaman aşımı) `CHAT_MODEL_FALLBACKS` sırayla denenir. Çıktıdan Markdown ve `<think>` temizlenir.
+5. **LLM zinciri** (OpenAI uyumlu API, varsayılan Evren) — `CHAT_MODEL` başarısız olursa (model kaldırıldı / 429 / zaman aşımı) `CHAT_MODEL_FALLBACKS` sırayla denenir. Modelin düşünme modu kapalı istenir (`enable_thinking: false`); açıkken cevap sınırını düşünmeye harcayıp boş dönüyordu. Çıktıdan Markdown ve `<think>` temizlenir; akan cevapta bunu `StreamCleaner` yapar.
 6. **Tazelik** — indeks, dokümanlar + embedding modelinden hesaplanan parmak iziyle saklanır; knowledge.json değişince ilk istekte kendini yeniden kurar.
 
 ---
@@ -52,14 +55,14 @@ portfolyo/
 | 3D / WebGL | Three.js (systems/ altında kapsüllü) |
 | State | Zustand |
 | Backend | Python, FastAPI, Uvicorn |
-| AI / RAG | LangChain, ChromaDB + BM25 hibrit arama, OpenAI uyumlu LLM API (varsayılan Evren: gemma-4-31b → qwen3-vl-30b) |
+| AI / RAG | LangChain, ChromaDB + BM25 hibrit arama, OpenAI uyumlu LLM API (varsayılan Evren: gemma-4-31b → gemma-4-26b-moe → qwen3-vl-30b) |
 | Embedding | sentence-transformers (`LOCAL_EMBEDDING_MODEL`, config.py) |
 
 ---
 
 ## knowledge.json Şeması
 
-`backend/data/knowledge.json` — RAG sisteminin birincil kaynağı.
+`backend/data/knowledge.json` — hem klonun hem sitenin tek kaynağı. Site metinleri kayıtların `site` alanındadır; `frontend/scripts/build-content.mjs` bunlardan `content.generated.json` üretir (`npm run dev`/`build` öncesi kendiliğinden çalışır, `npm run content` ile elle). Üretilen dosya da commit edilir: Vercel yalnız `frontend/` klasörünü görür.
 
 ```json
 {
@@ -77,7 +80,9 @@ portfolyo/
       "tags": ["string"],
       "achievement": "string",        // opsiyonel — ödül/derece (profil özetinde listelenir)
       "github": "url",
-      "url": "url"                    // opsiyonel — canlı bağlantı
+      "url": "url",                   // opsiyonel — canlı bağlantı
+      "download": "url",              // opsiyonel — indirme sayfası
+      "site": { "short", "short_en", "description", "description_en", "stack", "year", "category", "featured", "award" }
     }
   ],
   "experience": [
@@ -85,14 +90,18 @@ portfolyo/
       "company": "string",
       "aliases": ["string"],          // opsiyonel
       "position": "string",
-      "date": "string",               // "Günümüz"/"Devam" içeriyorsa güncel rol sayılır
-      "description": "string"
+      "start": "2026-07",
+      "end": "2026-09",               // yoksa güncel rol sayılır
+      "location": "string",           // opsiyonel (+ location_en)
+      "description": "string",        // klonun kullandığı metin
+      "site": { "company", "role", "role_en", "bullets", "bullets_en", "tags" }
     }
   ],
-  "education": [{ "school": "", "aliases": [], "degree": "", "field": "", "period": "", "description": "" }],
-  "certifications": ["string"],
+  "education": [{ "school": "", "aliases": [], "degree": "", "field": "", "period": "", "description": "", "site": {} }],
+  "certifications": [{ "name", "name_en", "issuer", "note", "image", "site": false }],  // site:false → sitede gösterilmez
   "languages": ["string"],
   "contact": { "email": "", "linkedin": "", "github": "", "medium": "", "youtube": "" },
+  "site": { "about": {}, "skills": [] },   // yalnız sitede kullanılan metinler ve beceri seviyeleri
   "faq": [{ "q": "string", "a": "string" }]   // opsiyonel — sık sorulan sorulara kendi cevapların
 }
 ```
@@ -120,6 +129,7 @@ LLM_BASE_URL=              # opsiyonel, varsayılan Evren
 GITHUB_TOKEN=
 CHAT_MODEL=                # opsiyonel, varsayılan gemma-4-31b
 CHAT_MODEL_FALLBACKS=      # opsiyonel, virgülle ayrılmış yedek modeller
+RATE_PER_MINUTE= / RATE_PER_DAY= / RATE_TOTAL_PER_DAY=   # opsiyonel, varsayılan 8 / 60 / 1000
 LOCAL_EMBEDDING_MODEL=     # opsiyonel, değişince indeks otomatik yeniden kurulur
 ```
 

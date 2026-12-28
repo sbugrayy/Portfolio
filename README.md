@@ -41,7 +41,7 @@ https://bugrayildirim.tr
 ```
 
 **RAG Pipeline:**
-`knowledge.json` → record-level documents + always-on profile digest → entity / intent pinning + hybrid retrieval (multilingual embeddings in ChromaDB + BM25, fused with RRF) → LLM (Evren, gemma-4-31b with a fallback model) → grounded first-person answer + source cards
+`knowledge.json` → record-level documents + always-on profile digest → entity / intent pinning + hybrid retrieval (multilingual embeddings in ChromaDB + BM25, fused with RRF) → LLM (Evren, gemma-4-31b with fallback models) → grounded first-person answer + source cards
 
 - **Never stale:** the index stores a fingerprint of the compiled documents and the embedding model; when `knowledge.json` changes, the backend rebuilds it on the next request.
 - **No orphan chunks:** every project / role / degree is one self-contained document, so details are never separated from the record they belong to.
@@ -126,7 +126,8 @@ It listens on `127.0.0.1` only; put an HTTPS reverse proxy (e.g. Caddy) in front
 
 ```
 GET  /health  →  { "status": "ok", "vectorstore": true }
-POST /chat    →  { "answer": string, "sources": [...], "stem_hint": string }
+POST /chat         →  { "answer": string, "sources": [...], "stem_hint": string }
+POST /chat/stream  →  Server-Sent Events: delta* → done (used by the site; 429 when a visitor asks too much)
 ```
 
 **Request body:**
@@ -144,7 +145,7 @@ POST /chat    →  { "answer": string, "sources": [...], "stem_hint": string }
 
 ## Knowledge Base
 
-Edit `backend/data/knowledge.json` — the running backend picks up the change and rebuilds the index automatically. Optional `aliases` on projects, roles and schools let visitors refer to them by nickname ("textile defect project" → SFDDS).
+Edit `backend/data/knowledge.json` — it is the single source for both the clone and the website (`site` fields hold the TR/EN card texts; `npm run dev`/`build` regenerates `frontend/src/data/content.generated.json`, commit it too). The running backend picks up the change and rebuilds the index automatically. Optional `aliases` on projects, roles and schools let visitors refer to them by nickname ("textile defect project" → SFDDS).
 
 ```bash
 cd backend

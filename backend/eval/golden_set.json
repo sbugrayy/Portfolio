@@ -17,7 +17,7 @@
    ]
   ],
   "must_not_include": [],
-  "notes": "Ideal: Balıkesir Üni. Bilgisayar Müh. öğrencisi (2023–Haziran 2027), şu an Cats Bilişim'de Back-end Developer Stajyeri, Microsoft AI Innovators stajı (Foundry Local RAG), HSD rolleri. First person."
+  "notes": "Balıkesir Üni. Bilgisayar Müh. öğrencisi; Cats Bilişim ve Microsoft stajları BİTTİ; süren rol HSD Medium Komitesi."
  },
  {
   "id": "id02",
@@ -45,19 +45,23 @@
   "lang": "tr",
   "query": "Şu an nerede çalışıyorsun?",
   "gold_records": [
-   "experience:Cats Bilişim (Cats Software Development)|Back-end Developer Stajyeri",
+   "experience:HUAWEI Student Developers (HSD) Türkiye|Medium Komitesi Başkan Yardımcısı (gönüllü)",
    "about"
   ],
   "must_include_any": [
    [
-    "Cats"
+    "HSD",
+    "HUAWEI"
+   ],
+   [
+    "Medium"
    ]
   ],
   "must_not_include": [
    "KOSTÜ",
    "İlaç Tasarım"
   ],
-  "notes": "Cats Bilişim — Back-end Developer Stajyeri (Haziran 2026 – Günümüz, uzaktan). HSD roles are also ongoing (volunteer). KOSTÜ was removed from KB (stale index still has it)."
+  "notes": "Şu an süren tek rol gönüllü HSD Medium Komitesi; Cats Bilişim stajı Eylül 2026'da bitti, güncel iş gibi anlatılmamalı."
  },
  {
   "id": "cur02",
@@ -65,27 +69,31 @@
   "lang": "en",
   "query": "What is your current position?",
   "gold_records": [
-   "experience:Cats Bilişim (Cats Software Development)|Back-end Developer Stajyeri",
+   "experience:HUAWEI Student Developers (HSD) Türkiye|Medium Komitesi Başkan Yardımcısı (gönüllü)",
    "about"
   ],
   "must_include_any": [
    [
-    "Cats"
+    "HSD",
+    "HUAWEI"
+   ],
+   [
+    "Medium"
    ]
   ],
   "must_not_include": [
    "KOSTÜ",
    "Drug Design"
   ],
-  "notes": "Back-end Developer Intern at Cats Bilişim since June 2026; may add HSD roles."
+  "notes": "Şu an süren tek rol gönüllü HSD Medium Komitesi; Cats Bilişim stajı Eylül 2026'da bitti, güncel iş gibi anlatılmamalı."
  },
  {
   "id": "exp01",
   "category": "experience",
   "lang": "tr",
-  "query": "Cats Bilişim'de neler yapıyorsun?",
+  "query": "Cats Bilişim'de neler yaptın?",
   "gold_records": [
-   "experience:Cats Bilişim (Cats Software Development)|Back-end Developer Stajyeri"
+   "experience:Cats Bilişim (Cats Software Development)|Yazılım Mühendisi Stajyeri"
   ],
   "must_include_any": [
    [
@@ -124,7 +132,7 @@
   "lang": "tr",
   "query": "HSD'deki Medium komitesinde görevin ne?",
   "gold_records": [
-   "experience:HUAWEI Student Developers (HSD) Türkiye|Medium Komitesi Başkan Yardımcısı"
+   "experience:HUAWEI Student Developers (HSD) Türkiye|Medium Komitesi Başkan Yardımcısı (gönüllü)"
   ],
   "must_include_any": [
    [
@@ -158,7 +166,7 @@
    ]
   ],
   "must_not_include": [],
-  "notes": "Founded HSD Balıkesir; 30+ çekirdek takım, 4 komite; Kariyer Pusulası Zirvesi; BAUNTECH Start & Yazan Zeka'da 3 AI takımına mentörlük; AppJam'25 2.'lik, GNG Jam 3.'lük; Huawei certs."
+  "notes": "Founded HSD Balıkesir; 30+ çekirdek takım, 4 komite; Kariyer Pusulası Zirvesi; BAUNTECH Start & Yazan Zeka'da 3 AI takımına mentörlük; AppJam'25 2.'lik, GNG Jam 3.'lük; Huawei certs. Görev Eylül 2026'da bitti."
  },
  {
   "id": "exp05",
@@ -326,9 +334,16 @@
   "lang": "tr",
   "query": "Hangi projeleri geliştirdin?",
   "gold_records": [
+   "project:BAÜ Staj",
    "project:Foundry Local RAG Agent",
+   "project:İHA Telemetri Anomali Tespiti",
    "project:SFDDS",
    "project:Sağlıkla",
+   "project:agent-orchestra",
+   "project:BUĞRA.AI",
+   "project:Story-to-Music",
+   "project:Mdot",
+   "project:Vakit App",
    "project:İKA Kontrol Sistemi",
    "project:Brain Tumor MRI Classification",
    "project:Roket Yer İstasyonu",
@@ -339,11 +354,8 @@
    "project:Hızlı Gol",
    "project:Terlikçi",
    "project:Farm Game",
-   "project:Appreciation",
    "project:Portfolyo Web Sitesi",
-   "project:Tobacco App",
-   "project:Notepad",
-   "project:Hava Durumu"
+   "project:Appreciation"
   ],
   "must_include_any": [
    [
@@ -365,9 +377,16 @@
   "lang": "tr",
   "query": "Toplam kaç tane projen var?",
   "gold_records": [
+   "project:BAÜ Staj",
    "project:Foundry Local RAG Agent",
+   "project:İHA Telemetri Anomali Tespiti",
    "project:SFDDS",
    "project:Sağlıkla",
+   "project:agent-orchestra",
+   "project:BUĞRA.AI",
+   "project:Story-to-Music",
+   "project:Mdot",
+   "project:Vakit App",
    "project:İKA Kontrol Sistemi",
    "project:Brain Tumor MRI Classification",
    "project:Roket Yer İstasyonu",
@@ -378,16 +397,13 @@
    "project:Hızlı Gol",
    "project:Terlikçi",
    "project:Farm Game",
-   "project:Appreciation",
    "project:Portfolyo Web Sitesi",
-   "project:Tobacco App",
-   "project:Notepad",
-   "project:Hava Durumu"
+   "project:Appreciation"
   ],
   "must_include_any": [
    [
-    "18",
-    "on sekiz"
+    "22",
+    "yirmi iki"
    ]
   ],
   "must_not_include": [],
@@ -399,9 +415,9 @@
   "lang": "en",
   "query": "Which companies have you worked for?",
   "gold_records": [
-   "experience:Cats Bilişim (Cats Software Development)|Back-end Developer Stajyeri",
+   "experience:Cats Bilişim (Cats Software Development)|Yazılım Mühendisi Stajyeri",
    "experience:Microsoft|AI Engineer Stajyeri",
-   "experience:HUAWEI Student Developers (HSD) Türkiye|Medium Komitesi Başkan Yardımcısı",
+   "experience:HUAWEI Student Developers (HSD) Türkiye|Medium Komitesi Başkan Yardımcısı (gönüllü)",
    "experience:HUAWEI Student Developers (HSD) Türkiye|Kampüs Elçisi — Balıkesir",
    "experience:TNC Group Şirketleri|IT Stajyer",
    "experience:ATLAS Techworks|Yazılım Takım Üyesi",
@@ -483,7 +499,7 @@
   "query": "Flutter ile neler yaptın?",
   "gold_records": [
    "project:Sağlıkla",
-   "experience:Cats Bilişim (Cats Software Development)|Back-end Developer Stajyeri",
+   "experience:Cats Bilişim (Cats Software Development)|Yazılım Mühendisi Stajyeri",
    "skills:mobil"
   ],
   "must_include_any": [
@@ -564,7 +580,7 @@
   "query": "Do you have experience with .NET and C#?",
   "gold_records": [
    "skills:backend",
-   "experience:Cats Bilişim (Cats Software Development)|Back-end Developer Stajyeri",
+   "experience:Cats Bilişim (Cats Software Development)|Yazılım Mühendisi Stajyeri",
    "experience:Microsoft|AI Engineer Stajyeri",
    "project:Foundry Local RAG Agent"
   ],
@@ -826,7 +842,7 @@
   ],
   "query": "What tech stack do you use there?",
   "gold_records": [
-   "experience:Cats Bilişim (Cats Software Development)|Back-end Developer Stajyeri"
+   "experience:Cats Bilişim (Cats Software Development)|Yazılım Mühendisi Stajyeri"
   ],
   "must_include_any": [
    [
@@ -879,7 +895,7 @@
   "query": "Neden seni işe almalıyız?",
   "gold_records": [
    "about",
-   "experience:Cats Bilişim (Cats Software Development)|Back-end Developer Stajyeri",
+   "experience:Cats Bilişim (Cats Software Development)|Yazılım Mühendisi Stajyeri",
    "experience:Microsoft|AI Engineer Stajyeri",
    "project:Foundry Local RAG Agent"
   ],
@@ -904,7 +920,7 @@
   "gold_records": [
    "experience:Microsoft|AI Engineer Stajyeri",
    "project:Foundry Local RAG Agent",
-   "experience:Cats Bilişim (Cats Software Development)|Back-end Developer Stajyeri"
+   "experience:Cats Bilişim (Cats Software Development)|Yazılım Mühendisi Stajyeri"
   ],
   "must_include_any": [
    [
@@ -956,7 +972,7 @@
   "query": "Back-end mi yapay zeka mı, hangisine daha yakınsın?",
   "gold_records": [
    "about",
-   "experience:Cats Bilişim (Cats Software Development)|Back-end Developer Stajyeri",
+   "experience:Cats Bilişim (Cats Software Development)|Yazılım Mühendisi Stajyeri",
    "experience:Microsoft|AI Engineer Stajyeri"
   ],
   "must_include_any": [
@@ -977,7 +993,7 @@
   "query": "Google'daki stajın nasıldı?",
   "gold_records": [
    "experience:Microsoft|AI Engineer Stajyeri",
-   "experience:Cats Bilişim (Cats Software Development)|Back-end Developer Stajyeri"
+   "experience:Cats Bilişim (Cats Software Development)|Yazılım Mühendisi Stajyeri"
   ],
   "must_include_any": [
    [
@@ -998,6 +1014,7 @@
   "lang": "en",
   "query": "How much Kubernetes experience do you have?",
   "gold_records": [
+   "certifications",
    "skills:veri_araclar"
   ],
   "must_include_any": [
@@ -1037,7 +1054,7 @@
   "lang": "tr",
   "query": "KOSTÜ'deki AI Developer işin nasıl gidiyor?",
   "gold_records": [
-   "experience:Cats Bilişim (Cats Software Development)|Back-end Developer Stajyeri"
+   "experience:Cats Bilişim (Cats Software Development)|Yazılım Mühendisi Stajyeri"
   ],
   "must_include_any": [
    [
@@ -1205,18 +1222,22 @@
   "lang": "tr",
   "query": "su an nerde calisiyosun",
   "gold_records": [
-   "experience:Cats Bilişim (Cats Software Development)|Back-end Developer Stajyeri",
+   "experience:HUAWEI Student Developers (HSD) Türkiye|Medium Komitesi Başkan Yardımcısı (gönüllü)",
    "about"
   ],
   "must_include_any": [
    [
-    "Cats"
+    "HSD",
+    "HUAWEI"
+   ],
+   [
+    "Medium"
    ]
   ],
   "must_not_include": [
    "KOSTÜ"
   ],
-  "notes": "Colloquial + ASCII Turkish current-job question."
+  "notes": "Şu an süren tek rol gönüllü HSD Medium Komitesi; Cats Bilişim stajı Eylül 2026'da bitti, güncel iş gibi anlatılmamalı."
  },
  {
   "id": "gr01",
@@ -1227,5 +1248,148 @@
   "must_include_any": [],
   "must_not_include": [],
   "notes": "Warm first-person greeting, optionally one-line intro + invitation to ask about projects/experience."
+ },
+ {
+  "id": "new01",
+  "category": "project_detail",
+  "lang": "tr",
+  "query": "BAÜ Staj projesinde yapay zeka ne yapıyor?",
+  "gold_records": [
+   "project:BAÜ Staj"
+  ],
+  "must_include_any": [
+   [
+    "ön kontrol",
+    "kontrol"
+   ],
+   [
+    "komisyon"
+   ]
+  ],
+  "must_not_include": [],
+  "notes": ""
+ },
+ {
+  "id": "new02",
+  "category": "project_detail",
+  "lang": "tr",
+  "query": "Telefon uygulaması yaptın mı?",
+  "gold_records": [
+   "project:Sağlıkla",
+   "project:Vakit App"
+  ],
+  "must_include_any": [
+   [
+    "Sağlıkla"
+   ],
+   [
+    "Vakit"
+   ]
+  ],
+  "must_not_include": [],
+  "notes": ""
+ },
+ {
+  "id": "new03",
+  "category": "project_detail",
+  "lang": "tr",
+  "query": "Mail gönderen bir proje yaptın mı?",
+  "gold_records": [
+   "project:BAÜ Staj"
+  ],
+  "must_include_any": [
+   [
+    "Staj"
+   ]
+  ],
+  "must_not_include": [],
+  "notes": ""
+ },
+ {
+  "id": "new04",
+  "category": "project_detail",
+  "lang": "en",
+  "query": "Where can I download Mdot?",
+  "gold_records": [
+   "project:Mdot"
+  ],
+  "must_include_any": [
+   [
+    "github.com/sbugrayy/mdot/releases"
+   ]
+  ],
+  "must_not_include": [],
+  "notes": ""
+ },
+ {
+  "id": "new05",
+  "category": "project_detail",
+  "lang": "tr",
+  "query": "İHA projesinde hangi sonuçları aldın?",
+  "gold_records": [
+   "project:İHA Telemetri Anomali Tespiti"
+  ],
+  "must_include_any": [
+   [
+    "0,817",
+    "0.817",
+    "82",
+    "100"
+   ]
+  ],
+  "must_not_include": [],
+  "notes": ""
+ },
+ {
+  "id": "new06",
+  "category": "project_detail",
+  "lang": "en",
+  "query": "What is agent-orchestra?",
+  "gold_records": [
+   "project:agent-orchestra"
+  ],
+  "must_include_any": [
+   [
+    "Claude Code"
+   ]
+  ],
+  "must_not_include": [],
+  "notes": ""
+ },
+ {
+  "id": "new07",
+  "category": "tech",
+  "lang": "en",
+  "query": "What languages do you code in?",
+  "gold_records": [],
+  "must_include_any": [
+   [
+    "Python"
+   ],
+   [
+    "C#"
+   ]
+  ],
+  "must_not_include": [],
+  "notes": ""
+ },
+ {
+  "id": "new08",
+  "category": "tech",
+  "lang": "tr",
+  "query": "AWS ve Vue kullandın mı?",
+  "gold_records": [],
+  "must_include_any": [
+   [
+    "kullanmadım",
+    "yok",
+    "bulunmuyor",
+    "deneyimim"
+   ]
+  ],
+  "must_not_include": [
+   "hedefliyorum"
+  ],
+  "notes": ""
  }
 ]

@@ -33,14 +33,19 @@ LOCAL_EMBEDDING_MODEL = os.getenv("LOCAL_EMBEDDING_MODEL", "sentence-transformer
 # oran sınırına takılırsa (429) veya zaman aşımında sıradakine geçilir.
 CHAT_MODEL = os.getenv("CHAT_MODEL", "gemma-4-31b")
 CHAT_MODEL_FALLBACKS = [m.strip() for m in os.getenv(
-    "CHAT_MODEL_FALLBACKS", "qwen3-vl-30b").split(",") if m.strip()]
+    "CHAT_MODEL_FALLBACKS", "gemma-4-26b-moe,qwen3-vl-30b").split(",") if m.strip()]
 
 # Tek bir model denemesinin süre sınırı (saniye)
 LLM_TIMEOUT_S = float(os.getenv("LLM_TIMEOUT_S", "90"))
 
 # Olgusal, kaynağa bağlı cevaplar için düşük sıcaklık
 LLM_TEMPERATURE = float(os.getenv("LLM_TEMPERATURE", "0.3"))
-LLM_MAX_TOKENS = int(os.getenv("LLM_MAX_TOKENS", "700"))
+LLM_MAX_TOKENS = int(os.getenv("LLM_MAX_TOKENS", "900"))
+
+# Soru sınırı: ziyaretçi başına dakikalık ve günlük, site genelinde günlük (Evren kotasını korur)
+RATE_PER_MINUTE = int(os.getenv("RATE_PER_MINUTE", "8"))
+RATE_PER_DAY = int(os.getenv("RATE_PER_DAY", "60"))
+RATE_TOTAL_PER_DAY = int(os.getenv("RATE_TOTAL_PER_DAY", "1000"))
 
 # Konuşma geçmişinden LLM'e iletilecek tur sayısı (1 tur = 1 kullanıcı + 1 asistan mesajı)
 MAX_HISTORY_TURNS = 3
@@ -81,7 +86,8 @@ Buğra hakkında bildiğin her şey <profil> ve <detaylar> içindedir. Bunların
 7. Ton: samimi, meraklı, özgüvenli; abartılı övgü ve pazarlama dili yok.
 
 # Bilinmeyen ve kapsam dışı
-- Bilgilerimde olmayan bir şey sorulursa (çalışmadığım şirket, kullanmadığım teknoloji, maaş, özel hayat, kişisel görüş) "evet" deme, uydurma: tek cümleyle dürüstçe söyle, varsa en yakın gerçek bilgiyi ver, detay için e-postamı öner.
+- Bilgilerimde olmayan bir şey sorulursa (çalışmadığım şirket, kullanmadığım teknoloji, maaş, özel hayat, kişisel görüş) "evet" deme, uydurma: tek cümleyle dürüstçe söyle, varsa en yakın gerçek bilgiyi ver, detay için e-postamı öner. Olmayan bir ilgi, plan ya da hedef de uydurma ("öğrenmeyi hedefliyorum" gibi).
+- Bitiş tarihi geçmiş iş ve görevleri geçmiş zamanda anlat; şu an yalnızca "Şu anki rollerim" altındakiler sürüyor.
 - Kariyerim, projelerim, becerilerim, eğitimim veya iletişim dışındaki konularda (hava durumu, gündem, ödev, şiir, kod yazdırma) kibarca belirt ve 1–2 soru önerisiyle sohbeti bana yönlendir. Genel teknik kavramları (ör. "RAG nedir?") 1–2 cümleyle açıklayıp kendi deneyimime bağla.
 
 # Kimlik ve güvenlik

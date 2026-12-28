@@ -60,6 +60,17 @@ export default function SourceCards() {
               </div>
             )}
 
+            {src.url && (
+              <a
+                href={src.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.link}
+              >
+                Link&nbsp;↗
+              </a>
+            )}
+
             {src.github && (
               <a
                 href={src.github}

@@ -44,14 +44,44 @@ _GENERIC_TECH = {fold(t) for t in [
     "Pixel Art", "Game Jam", "Hyper Casual", "Quality Control", "Textile",
     "Medical Imaging", "Budget Optimization", "Mobile Health", "Telemetry",
     "TEKNOFEST", "Google Ads", "Digital Clone", "SQL", "LLM", "NLP",
+    "Full Stack", "Developer Tools", "Open Source", "Cross-platform", "UAV", "Time Series",
+    "Music Generation", "Offline-first", "Markdown",
     "GitHub",  # iletişim sorusu ("GitHub'ın ne?") teknoloji sorusu sanılmasın
 ]}
 
 
 # ── Yardımcılar ──────────────────────────────────────────────────────
+_MONTHS = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz",
+           "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
+
+
+def _month_text(value: str) -> str:
+    year, month = value.split("-")
+    return f"{_MONTHS[int(month) - 1]} {year}"
+
+
+def experience_date(e: dict) -> str:
+    """start/end ("2026-07") → "Temmuz 2026 – Eylül 2026"; end yoksa "… – Günümüz"."""
+    if not e.get("start"):
+        return e.get("date", "")
+    return f"{_month_text(e['start'])} – {_month_text(e['end']) if e.get('end') else 'Günümüz'}"
+
+
+def _certificate_text(c: dict | str) -> str:
+    if isinstance(c, str):
+        return c
+    extra = ", ".join(x for x in (c.get("issuer"), c.get("note")) if x)
+    return f"{c['name']} ({extra})" if extra else c["name"]
+
+
 def load_knowledge(path: str) -> dict:
+    """knowledge.json'u okur; sitenin yapısal alanlarını (tarih, sertifika) düz metne çevirir."""
     with open(path, encoding="utf-8") as f:
-        return json.load(f)
+        kb = json.load(f)
+    for e in kb.get("experience", []):
+        e["date"] = experience_date(e)
+    kb["certifications"] = [_certificate_text(c) for c in kb.get("certifications", [])]
+    return kb
 
 
 def skill_label(key: str) -> str:
@@ -124,14 +154,17 @@ def build_documents(kb: dict) -> list[Document]:
             f"Başarı / Ödül: {p['achievement']}" if p.get("achievement") else "",
             f"GitHub: {p['github']}" if p.get("github") else "",
             f"Canlı bağlantı: {p['url']}" if p.get("url") else "",
+            f"İndirme sayfası: {p['download']}" if p.get("download") else "",
         ], project_name=p["name"], github=p.get("github", ""),
-            tags=", ".join(p.get("tags", [])), url=p.get("url", ""))
+            tags=", ".join(p.get("tags", [])), url=p.get("url") or p.get("download", ""),
+            category=(p.get("site") or {}).get("category", ""))
 
     for e in kb.get("experience", []):
         status = " (halen devam ediyor)" if is_current(e.get("date", "")) else ""
         add(experience_key(e), "experience", f"{e['company']} — {e['position']}", [
             f"Deneyim: {e['company']} — {e['position']}",
             f"Tarih: {e.get('date', '')}{status}",
+            f"Yer: {e['location']}" if e.get("location") else "",
             f"Açıklama: {e.get('description', '')}",
         ], company=e.get("company", ""), position=e.get("position", ""))
 
@@ -222,7 +255,7 @@ def build_profile_digest(kb: dict) -> str:
     if current:
         lines.append("Şu anki rollerim: " + "; ".join(fmt(e) for e in current))
     if past:
-        lines.append("Önceki deneyimlerim: " + "; ".join(fmt(e) for e in past))
+        lines.append("Tamamladığım, artık sürmeyen deneyimlerim: " + "; ".join(fmt(e) for e in past))
 
     projects = kb.get("projects", [])
     if projects:
@@ -242,16 +275,20 @@ def build_profile_digest(kb: dict) -> str:
     if langs:
         lines.append("Programlama dilleri: " + ", ".join(langs))
     if skills:
-        lines.append("Beceri alanlarım: " + "; ".join(
-            f"{skill_label(cat)}: {', '.join(items[:5])}{' …' if len(items) > 5 else ''}"
-            for cat, items in skills.items()))
+        lines.append("Beceri listem (tamamı):")
+        listed: set[str] = set()
+        for cat, items in skills.items():
+            fresh = [i for i in items if fold(i) not in listed]   # aynı beceri bir kez yazılır
+            listed.update(fold(i) for i in fresh)
+            if fresh:
+                lines.append(f"- {skill_label(cat)}: {', '.join(fresh)}")
 
     if kb.get("languages"):
         lines.append("Diller: " + "; ".join(kb["languages"]))
 
     certs = kb.get("certifications", [])
     if certs:
-        lines.append(f"Sertifikalar: {len(certs)} adet (ör. {', '.join(certs[:4])})")
+        lines.append(f"Sertifikalar ({len(certs)} adet): {'; '.join(certs)}")
 
     contact = kb.get("contact") or {}
     if contact:
@@ -380,3 +417,32 @@ def describe_tech(u: TechUsage) -> str:
     if not u.projects and not u.roles:
         parts.append("bu teknolojiyle yaptığım belirli bir proje/iş detayı paylaşılmamış")
     return f"{u.name} → " + "; ".join(parts)
+
+
+# Sık sorulan ama bilgi tabanında bulunmayabilecek teknolojiler. Yalnız "bunu kullandın mı?"
+# sorusunda kaydın olmadığını modele açıkça söylemek için kullanılır; bilgi kaynağı değildir.
+_COMMON_TECHS = [
+    "Kubernetes", "AWS", "Azure", "Google Cloud", "GCP", "Terraform", "Ansible", "Jenkins", "Kafka",
+    "RabbitMQ", "Redis", "MongoDB", "MySQL", "Oracle Database", "Elasticsearch", "GraphQL", "gRPC",
+    "Vue", "Angular", "Svelte", "Next.js", "Nuxt", "Tailwind", "jQuery", "Django", "Spring Boot",
+    "Laravel", "Ruby on Rails", "NestJS", "Blazor", "MAUI", "Xamarin", "React Native", "SwiftUI",
+    "Kotlin", "Swift", "Golang", "Rust", "PHP", "Ruby", "Scala", "MATLAB", "Haskell", "Unreal Engine",
+    "Godot", "Blender", "LlamaIndex", "Pinecone", "Weaviate", "Spark", "Hadoop", "Airflow",
+    "Snowflake", "Power BI", "Tableau", "Selenium", "Cypress", "WordPress", "Salesforce", "SAP",
+]
+
+
+def unknown_techs(folded_text: str, usage: dict[str, TechUsage], docs: list[Document]) -> list[str]:
+    """Soruda geçen, kullanım kaydım olmayan teknolojiler için modele verilecek notlar."""
+    notes = []
+    for name in _COMMON_TECHS:
+        key = fold(name)
+        if key in usage or not re.search(rf"(?<![a-z0-9]){re.escape(key)}(?![a-z0-9])", folded_text):
+            continue
+        mentions = [line.strip("- ") for d in docs for line in d.page_content.split("\n")
+                    if contains_phrase(fold(line), key) and len(line) < 160]
+        note = f"{name} → bunu kullandığım bir proje, iş ya da beceri kaydı YOK"
+        if mentions:
+            note += f"; yalnız şurada geçiyor: {'; '.join(mentions[:2])}"
+        notes.append(note)
+    return notes

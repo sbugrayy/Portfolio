@@ -1,309 +1,1754 @@
 {
-  "about": "Ben Buğra Yıldırım, Balıkesir Üniversitesi Bilgisayar Mühendisliği öğrencisiyim (2023 – Haziran 2027, GANO 3.32/4.00). Şu anda Cats Bilişim'de Back-end Developer Stajyeri olarak ASP.NET Core ve SQL Server ile kurumsal CRM'e entegre çalışan bir Web API geliştiriyorum; Flutter ile müşteri, teklif, proje, tahsilat ve ödeme akışlarını tek bir mobil uygulamada topladım. Haziran–Temmuz 2026 arasında Microsoft AI Innovators Staj Programı kapsamında, .NET 10 ve Microsoft Foundry Local ile KVKK'ya uygun, %100 cihaz üzerinde çalışan agentic bir RAG doküman zekâsı platformu geliştirdim ve SSE akışıyla ilk çıktı süresini 8 saniyeye indirdim. HSD Türkiye Balıkesir Kampüs Elçisi olarak kurduğum 30+ kişilik topluluğu yönetiyor, HSD Türkiye Medium Komitesi Başkan Yardımcısı olarak içerik süreçlerini koordine ediyorum. Milli Teknoloji Akademisi Yapay Zeka Uzmanlık Eğitimi'ni sürdürüyorum. Back-end mimarisi, RAG/LLM sistemleri, bilgisayarlı görü ve oyun geliştirme alanlarında üretim odaklı projeler geliştiriyorum; mühendislik birikimimle ölçeklenebilir ve pratik çözümler üretmeyi hedefliyorum.",
-
+  "name": "Buğra Yıldırım",
+  "about": "Ben Buğra Yıldırım, Balıkesir Üniversitesi Bilgisayar Mühendisliği öğrencisiyim (2023 – Haziran 2027, GANO 3.32/4.00). Cats Bilişim'deki yazılım mühendisliği stajımda (Temmuz–Eylül 2026) kurumsal CRM'e entegre bir ASP.NET Core Web API ve onu kullanan Flutter mobil uygulamasını geliştirdim. Haziran–Temmuz 2026'da Microsoft AI Innovators Staj Programı kapsamında .NET 10 ve Microsoft Foundry Local ile KVKK'ya uygun, %100 cihaz üzerinde çalışan agentic bir RAG doküman zekâsı platformu geliştirdim ve SSE akışıyla ilk çıktı süresini 8 saniyeye indirdim. Son projem BAÜ Staj, üniversitemin staj sürecini yürüten ve staj.bugrayildirim.tr adresinde yayında olan bir uygulama. Şu an aktif görevim gönüllü olarak yürüttüğüm HSD Türkiye Medium Komitesi Başkan Yardımcılığı; HSD Balıkesir Kampüs Elçiliğini Eylül 2026'da tamamladım. Milli Teknoloji Akademisi Yapay Zeka Uzmanlık Programı'nı da Temmuz 2026'da bitirdim. Back-end mimarisi, RAG/LLM sistemleri, yapay zekâ ajanları ve bilgisayarlı görü alanlarında üretim odaklı projeler geliştiriyorum.",
   "skills": {
-    "yapay_zeka_ML": ["Python", "PyTorch", "TensorFlow", "Keras", "LangChain", "Semantic Kernel", "OpenAI API", "Gemini AI", "Microsoft Foundry Local", "phi-4-mini", "qwen3-embedding-0.6b", "YOLO", "YOLOv7", "YOLOv11", "YOLOv26", "CNN", "EfficientNetB0", "GradCAM", "ChromaDB", "Vektör Veritabanı", "Cosine Similarity", "RAG", "NLP", "LLM", "ONNX", "FastAPI", "Machine Learning", "Deep Learning", "Bilgisayarlı Görü"],
-    "backend": ["ASP.NET Core", ".NET 10", "C#", "Entity Framework Core", "Web API", "REST API", "Minimal API", "JWT", "ASP.NET Identity", "SQL", "SQL Server (MSSQL)", "Node.js", "Express.js", "FastAPI", "Flask", "Microservices", "Serverless", "NoSQL", "Java", "SSE (Server-Sent Events)"],
-    "bulut": ["Huawei Cloud", "Firebase"],
-    "oyun_gelistirme": ["Unity", "C#", "FL Studio", "2D Oyun Geliştirme", "3D Oyun Geliştirme", "Pixel Art", "Game Jam"],
-    "masaustu_uygulamalar": ["PyQt5", "PyQt6", "OpenGL", "SQL", "SQLite", "QtDesigner"],
-    "web_gelistirme": ["React", "JavaScript", "HTML", "CSS", "Flask", "GSAP", "Vite", "Vercel", "Responsive Design", "Framer Motion"],
-    "mobil": ["Flutter", "Dart", "flutter_bloc", "go_router", "dio", "Firebase"],
-    "haberlesme_sistemler": ["WebRTC", "Seri İletişim", "Telemetri", "Firebase Realtime DB", "Arduino (C++)"],
-    "veri_araclar": ["Pandas", "OpenPyXL", "Git", "GitHub", "BitBucket", "Docker", "n8n", "Jira", "Notion", "Kanban", "Gradio", "OpenRocket"],
-    "liderlik": ["Topluluk Yönetimi", "Proje Yönetimi", "Mentörlük", "Takım Liderliği", "Etkinlik Organizasyonu"]
+    "yapay_zeka_ML": [
+      "Python",
+      "PyTorch",
+      "TensorFlow",
+      "Keras",
+      "scikit-learn",
+      "LangChain",
+      "Semantic Kernel",
+      "OpenAI API",
+      "Gemini AI",
+      "Microsoft Foundry Local",
+      "phi-4-mini",
+      "qwen3-embedding-0.6b",
+      "YOLO",
+      "YOLOv7",
+      "YOLOv11",
+      "YOLOv26",
+      "CNN",
+      "EfficientNetB0",
+      "GradCAM",
+      "ChromaDB",
+      "Vektör Veritabanı",
+      "Cosine Similarity",
+      "RAG",
+      "NLP",
+      "LLM",
+      "ONNX",
+      "FastAPI",
+      "Machine Learning",
+      "Deep Learning",
+      "Bilgisayarlı Görü",
+      "LSTM-Autoencoder",
+      "Isolation Forest",
+      "Anomali Tespiti",
+      "Fine-tuning",
+      "mT5",
+      "Hugging Face",
+      "Ollama",
+      "MCP (Model Context Protocol)",
+      "Claude Code",
+      "pgvector"
+    ],
+    "backend": [
+      "ASP.NET Core",
+      ".NET 10",
+      "C#",
+      "Entity Framework Core",
+      "Web API",
+      "REST API",
+      "Minimal API",
+      "JWT",
+      "ASP.NET Identity",
+      "SQL",
+      "SQL Server (MSSQL)",
+      "Node.js",
+      "Express.js",
+      "FastAPI",
+      "Flask",
+      "Microservices",
+      "Serverless",
+      "NoSQL",
+      "Java",
+      "SSE (Server-Sent Events)",
+      "Fastify",
+      "TypeScript",
+      "PostgreSQL"
+    ],
+    "bulut": [
+      "Huawei Cloud",
+      "Firebase",
+      "Oracle Cloud"
+    ],
+    "oyun_gelistirme": [
+      "Unity",
+      "C#",
+      "FL Studio",
+      "2D Oyun Geliştirme",
+      "3D Oyun Geliştirme",
+      "Pixel Art",
+      "Game Jam"
+    ],
+    "masaustu_uygulamalar": [
+      "PyQt5",
+      "PyQt6",
+      "OpenGL",
+      "SQL",
+      "SQLite",
+      "QtDesigner",
+      "Tauri"
+    ],
+    "web_gelistirme": [
+      "React",
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "Flask",
+      "GSAP",
+      "Vite",
+      "Vercel",
+      "Responsive Design",
+      "Framer Motion",
+      "TypeScript",
+      "Three.js"
+    ],
+    "mobil": [
+      "Flutter",
+      "Dart",
+      "flutter_bloc",
+      "go_router",
+      "dio",
+      "Firebase",
+      "Android"
+    ],
+    "haberlesme_sistemler": [
+      "WebRTC",
+      "Seri İletişim",
+      "Telemetri",
+      "Firebase Realtime DB",
+      "Arduino (C++)"
+    ],
+    "veri_araclar": [
+      "Pandas",
+      "OpenPyXL",
+      "Git",
+      "GitHub",
+      "BitBucket",
+      "Docker",
+      "n8n",
+      "Jira",
+      "Notion",
+      "Kanban",
+      "Gradio",
+      "OpenRocket",
+      "Docker Compose",
+      "GitHub Actions",
+      "nginx",
+      "Caddy"
+    ],
+    "liderlik": [
+      "Topluluk Yönetimi",
+      "Proje Yönetimi",
+      "Mentörlük",
+      "Takım Liderliği",
+      "Etkinlik Organizasyonu"
+    ]
   },
-
   "projects": [
     {
+      "name": "BAÜ Staj",
+      "aliases": [
+        "BAU Staj",
+        "BAUN Staj",
+        "baun-staj",
+        "staj uygulaması",
+        "staj sistemi",
+        "staj yönetim",
+        "staj başvuru",
+        "internship management",
+        "internship system",
+        "internship app"
+      ],
+      "short_description": "Balıkesir Üniversitesi Bilgisayar Mühendisliği zorunlu staj sürecini baştan sona yürüten, yapay zekâ destekli web uygulaması.",
+      "long_description": "İnternet Programlama dersi projesi olarak geliştirdiğim staj yönetim sistemi. Öğrenci başvurusunu yapar; yapay zekâ başvuruyu 24'ten fazla maddede ön kontrolden geçirir ve hata bulursa gerekçesiyle geri çevirir. Yapay zekâ hiçbir başvuruyu kabul etmez, son karar her zaman staj komisyonundadır. Akademik takvim ve resmi tatillerle iş günü hesabı, staj defterini okuyup özetleyen inceleme, sicil fişi arşivi, mevzuat sorularını yanıtlayan RAG asistanı, Telegram bildirimleri, Google Sheets aktarımı ve staj bürosuna toplu e-posta (mail) gönderimi var. TypeScript monorepo: Fastify 5 API, React 19 arayüz, PostgreSQL 16 + pgvector ve Evren LLM API. Docker ve Caddy ile Oracle Cloud'daki ARM sunucumda yayında; ana dala giren her değişiklik testlerden geçince GitHub Actions ile otomatik dağıtılıyor.",
+      "stack": [
+        "TypeScript",
+        "Fastify",
+        "React",
+        "PostgreSQL",
+        "pgvector",
+        "Evren API",
+        "Docker",
+        "GitHub Actions",
+        "Caddy"
+      ],
+      "tags": [
+        "RAG",
+        "LLM",
+        "Full Stack",
+        "TypeScript",
+        "PostgreSQL",
+        "Telegram Bot"
+      ],
+      "github": "https://github.com/sbugrayy/baun-staj",
+      "url": "https://staj.bugrayildirim.tr",
+      "site": {
+        "short": "Staj Yönetim Sistemi",
+        "short_en": "Internship Management System",
+        "description": "Üniversitenin zorunlu staj sürecini uçtan uca yürüten web uygulaması. Yapay zekâ başvuruları 24+ maddede ön kontrol eder, son kararı komisyon verir. RAG asistanı, defter özeti, Telegram bildirimleri.",
+        "description_en": "Runs a university's mandatory internship process end to end. AI pre-checks applications against 24+ rules while the committee makes the final call. RAG assistant, logbook summaries, Telegram alerts.",
+        "stack": [
+          "TypeScript",
+          "Fastify",
+          "React",
+          "PostgreSQL",
+          "Docker"
+        ],
+        "year": "2026",
+        "category": "web",
+        "featured": true
+      }
+    },
+    {
       "name": "Foundry Local RAG Agent",
-      "aliases": ["Foundry Local", "Foundry", "foundry-local-rag-agent"],
+      "aliases": [
+        "Foundry Local",
+        "Foundry",
+        "foundry-local-rag-agent"
+      ],
       "short_description": "%100 cihaz üzerinde çalışan agentic RAG doküman zekâsı platformu — Word, PDF ve Excel belgeleriyle sohbet edip kaynak referanslı yanıt ve rapor üretiyor.",
       "long_description": "Microsoft AI Innovators stajım kapsamında .NET 10 (ASP.NET Core Minimal API), Microsoft Foundry Local ve Semantic Kernel ile geliştirdiğim, bulut servisi veya API anahtarı gerektirmeyen tamamen yerel bir doküman zekâsı sistemidir. Word, PDF, Excel ve metin dosyaları yükleniyor; bindirmeli parçalama (overlapping chunking) ile parçalanıp qwen3-embedding-0.6b ile embedding'e çevriliyor ve SQLite'ta kalıcı olarak saklanıyor. Sorgu anında cosine similarity aramasıyla ilgili parçalar getirilip phi-4-mini modeline bağlam olarak veriliyor; yanıtlar kaynak referanslarıyla dönüyor. Native tool-calling küçük modellerde güvenilmez olduğu için, sorguları RAG / özetleme / rapor üretimi arasında dağıtan düşük sıcaklıklı bir JSON router ile agentic yönlendirme tasarladım. Map-reduce özetleme, QuestPDF, OpenXML ve ClosedXML ile indirilebilir Word/Excel/PDF rapor üretimi, @bahsetme sözdizimiyle belge kapsamlı arama, kalıcı sohbet geçmişi, SSE akışlı yanıtlar ve CPU/GPU/NPU otomatik donanım hızlandırması içeriyor. Açık/koyu temalı Türkçe web arayüzüne sahiptir; ilk çıktı süresi 8 saniyeye indirildi.",
-      "stack": [".NET 10", "C#", "ASP.NET Core Minimal API", "Microsoft Foundry Local", "Semantic Kernel", "SQLite", "phi-4-mini", "qwen3-embedding-0.6b", "QuestPDF", "OpenXML", "ClosedXML"],
-      "tags": ["RAG", "Agentic AI", "Microsoft Foundry Local", "Semantic Kernel", ".NET", "C#", "On-Device AI", "SSE", "Document Intelligence"],
+      "stack": [
+        ".NET 10",
+        "C#",
+        "ASP.NET Core Minimal API",
+        "Microsoft Foundry Local",
+        "Semantic Kernel",
+        "SQLite",
+        "phi-4-mini",
+        "qwen3-embedding-0.6b",
+        "QuestPDF",
+        "OpenXML",
+        "ClosedXML"
+      ],
+      "tags": [
+        "RAG",
+        "Agentic AI",
+        "Microsoft Foundry Local",
+        "Semantic Kernel",
+        ".NET",
+        "C#",
+        "On-Device AI",
+        "SSE",
+        "Document Intelligence"
+      ],
+      "achievement": "Microsoft AI Innovators Staj Programı projesi",
       "github": "https://github.com/sbugrayy/foundry-local-rag-agent",
-      "achievement": "Microsoft AI Innovators Staj Programı projesi"
+      "site": {
+        "short": "Yerel Doküman Zekâsı",
+        "short_en": "Local Document Intelligence",
+        "description": "%100 cihaz üzerinde çalışan agentic RAG platformu. Word/PDF/Excel ile sohbet, kaynak referanslı yanıtlar ve Word/Excel/PDF rapor üretimi. Microsoft stajı.",
+        "description_en": "Fully on-device agentic RAG platform. Chat with Word/PDF/Excel docs, get source-cited answers, and generate Word/Excel/PDF reports. Built during the Microsoft internship.",
+        "stack": [
+          ".NET 10",
+          "C#",
+          "Semantic Kernel",
+          "Foundry Local",
+          "SQLite"
+        ],
+        "year": "2026",
+        "category": "ai",
+        "featured": true
+      }
+    },
+    {
+      "name": "İHA Telemetri Anomali Tespiti",
+      "aliases": [
+        "İHA",
+        "UAV",
+        "drone",
+        "uav-telemetri-anomali",
+        "telemetri anomali",
+        "anomali tespit",
+        "anomaly detection",
+        "insansız hava aracı"
+      ],
+      "short_description": "İHA telemetrisinde sensör tutarsızlıklarını yakalayıp arızanın kök nedenini tahmin eden anomali tespit sistemi.",
+      "long_description": "Milli Teknoloji Akademisi Yapay Zeka Uzmanlık Programı kapsamında bitirme projesi olarak geliştirdim (Temmuz 2026). İnsansız hava aracının sensörleri arasındaki tutarlılığı izleyerek anomaliyi buluyor ve kök neden tahmini yapıyor. k-sigma, Mahalanobis uzaklığı, Isolation Forest ve LSTM-Autoencoder yöntemlerini karşılaştırdım. UAV-SEAD veri setinde LSTM-Autoencoder 0,817 ROC-AUC verdi; hibrit kök neden analizi %82 sınıf tutarlı doğruluğa ulaştı. ALFA veri setindeki enjekte edilmiş arızalarda k-sigma tamamını (%100) 0,25 saniye medyan gecikmeyle yakaladı ve arızalı kontrol yüzeyini %92 doğru tanıdı.",
+      "stack": [
+        "Python",
+        "PyTorch",
+        "scikit-learn",
+        "LSTM-Autoencoder",
+        "Isolation Forest"
+      ],
+      "tags": [
+        "Anomaly Detection",
+        "Time Series",
+        "Deep Learning",
+        "UAV",
+        "Root Cause Analysis"
+      ],
+      "achievement": "Yapay Zeka Uzmanlık Programı bitirme projesi",
+      "github": "https://github.com/sbugrayy/uav-telemetri-anomali",
+      "site": {
+        "short": "Anomali ve Kök Neden Analizi",
+        "short_en": "Anomaly & Root Cause Analysis",
+        "description": "İHA telemetrisinde anomali tespiti ve kök neden tahmini. LSTM-Autoencoder ile 0,817 ROC-AUC, enjekte arızalarda 0,25 sn medyan gecikme. Yapay Zeka Uzmanlık Programı bitirme projesi.",
+        "description_en": "Anomaly detection and root-cause estimation on UAV telemetry. 0.817 ROC-AUC with an LSTM-Autoencoder, 0.25 s median delay on injected faults. AI Specialization Program capstone.",
+        "stack": [
+          "Python",
+          "PyTorch",
+          "scikit-learn"
+        ],
+        "year": "2026",
+        "category": "ai",
+        "featured": true
+      }
     },
     {
       "name": "SFDDS",
-      "aliases": ["tekstil kusur", "kumaş kusur", "textile defect", "TechXtile"],
+      "aliases": [
+        "tekstil kusur",
+        "kumaş kusur",
+        "textile defect",
+        "TechXtile"
+      ],
       "short_description": "YOLOv7, YOLOv11 ve YOLOv26 mimarileri kullanılarak geliştirilmiş tekstil kusur tespit sistemi.",
-      "long_description": "2025 – Mart 2026 arasında geliştirilen, otomatik derin öğrenme pipeline'ı ile gerçek zamanlı tekstil kusurlarını tespit eden uçtan uca kalite kontrol çözümüdür. XML-to-YOLO koordinat dönüşümü, otomatik sınıf dengeleme ve yerel dağıtım için ONNX formatına aktarılmış yüksek performanslı çıkarım modelleri içermektedir. TechXtile Challenge – Level-Up kategorisinde finalist olmuştur.",
-      "stack": ["Python", "YOLOv7", "YOLOv11", "ONNX", "Computer Vision", "Deep Learning"],
-      "tags": ["YOLO", "Computer Vision", "Deep Learning", "ONNX", "Textile", "Quality Control"],
+      "long_description": "2025 – Mart 2026 arasında geliştirilen, otomatik derin öğrenme pipeline'ı ile gerçek zamanlı tekstil kusurlarını tespit eden uçtan uca kalite kontrol çözümüdür. XML-to-YOLO koordinat dönüşümü, otomatik sınıf dengeleme ve yerel dağıtım için ONNX formatına aktarılmış yüksek performanslı çıkarım modelleri içermektedir. TechXtile Challenge – Level-Up kategorisinde finalist olmuştur. Modeller ZJU-Leaper veri setinden dengelenmiş 10.000 görüntü ve Mosaic/Mixup veri artırma ile eğitilmiştir; projeyi OptiWeave takımıyla geliştirdik.",
+      "stack": [
+        "Python",
+        "YOLOv7",
+        "YOLOv11",
+        "ONNX",
+        "Computer Vision",
+        "Deep Learning"
+      ],
+      "tags": [
+        "YOLO",
+        "Computer Vision",
+        "Deep Learning",
+        "ONNX",
+        "Textile",
+        "Quality Control"
+      ],
+      "achievement": "TechXtile Challenge Finalist",
       "github": "https://github.com/sbugrayy/SFDDS",
-      "achievement": "TechXtile Challenge Finalist"
+      "site": {
+        "short": "Tekstil Hata Tespiti",
+        "short_en": "Textile Defect Detection",
+        "description": "YOLOv7/v11/26 ve ONNX ile tekstil üretiminde gerçek zamanlı hata tespiti. TechXtile Challenge finalisti.",
+        "description_en": "Real-time textile defect detection with YOLOv7/v11/26 and ONNX. TechXtile Challenge finalist.",
+        "stack": [
+          "Python",
+          "YOLO",
+          "ONNX"
+        ],
+        "year": "2025 — 2026",
+        "category": "ai",
+        "featured": true,
+        "award": true
+      }
     },
     {
       "name": "Sağlıkla",
-      "aliases": ["Saglikla-App", "diyabet", "çölyak", "diabetes", "celiac"],
+      "aliases": [
+        "Saglikla-App",
+        "diyabet",
+        "çölyak",
+        "diabetes",
+        "celiac"
+      ],
       "short_description": "Diyabet ve çölyak hastaları için yapay zeka destekli mobil sağlık asistanı.",
-      "long_description": "Flutter, Firebase, Gemini AI ve OpenFoodFacts entegrasyonuyla geliştirilen kişiselleştirilmiş beslenme riski değerlendirmesi sunan mobil sağlık uygulamasıdır. Yapay zeka destekli karar servisi ile gerçek zamanlı içerik analizi, kalori ve karbonhidrat tahmini yapılmaktadır. Global temalı AppJam Hackathon'da 2.'lik ödülü kazanmıştır.",
-      "stack": ["Flutter", "Firebase", "Gemini AI", "OpenFoodFacts", "Dart"],
-      "tags": ["Flutter", "Firebase", "Gemini AI", "Mobile Health", "Hackathon"],
+      "long_description": "Flutter, Firebase, Gemini AI ve OpenFoodFacts entegrasyonuyla geliştirilen kişiselleştirilmiş beslenme riski değerlendirmesi sunan mobil sağlık uygulamasıdır. Yapay zeka destekli karar servisi ile gerçek zamanlı içerik analizi, kalori ve karbonhidrat tahmini yapılmaktadır. Global temalı AppJam Hackathon'da 2.'lik ödülü kazanmıştır. Barkod okutarak ürün içeriği sorgulama ve Gemini ile fotoğraftan yemek analizi özellikleri vardır; 10Byte takımıyla geliştirdik.",
+      "stack": [
+        "Flutter",
+        "Firebase",
+        "Gemini AI",
+        "OpenFoodFacts",
+        "Dart"
+      ],
+      "tags": [
+        "Flutter",
+        "Firebase",
+        "Gemini AI",
+        "Mobile Health",
+        "Hackathon"
+      ],
+      "achievement": "AppJam Hackathon 2.'lik",
       "github": "https://github.com/sbugrayy/Saglikla-App",
-      "achievement": "AppJam Hackathon 2.'lik"
+      "site": {
+        "short": "Sağlık AI Asistanı",
+        "short_en": "Health AI Assistant",
+        "description": "Diyabet ve çölyak hastaları için Flutter & Gemini tabanlı sağlık uygulaması. AppJam'25 — 2. liği",
+        "description_en": "Flutter & Gemini-based health app for diabetes and celiac patients. AppJam'25 — 2nd place.",
+        "stack": [
+          "Flutter",
+          "Firebase",
+          "Gemini API"
+        ],
+        "year": "2025",
+        "category": "mobile",
+        "featured": true,
+        "award": true
+      }
+    },
+    {
+      "name": "agent-orchestra",
+      "aliases": [
+        "agent orchestra",
+        "orkestra",
+        "AI orchestra",
+        "Yapay Zekâlarla Orkestra Kurmak"
+      ],
+      "short_description": "Claude Code'u şef yapıp Antigravity ve OpenCode ajanlarını birlikte çalıştıran, tek adımda kurulan açık kaynak Agent Skill.",
+      "long_description": "Yapay zekâ kodlama ajanlarını bir orkestra gibi çalıştıran açık kaynak Agent Skill ve Claude Code eklentisi. Claude Code işi planlayan ve denetleyen şef olur; Antigravity CLI (agy) kodu yazar, OpenCode + NVIDIA NIM ise yalnız okuma izni olan analist olarak büyük dosyaları inceler. Kurulum, kontrol ve güvenlik betikleri bağımlılıksız Node.js ile yazıldı; Windows, macOS ve Linux'ta çalışır. Fikri 'Yapay Zekâlarla Orkestra Kurmak' başlıklı Medium yazımda anlattım: https://medium.com/@bugrayildirim/yapay-zek%C3%A2larla-orkestra-kurmak-78de76f0157c. Denemelerde yetkisi yanlış ayarlanmış bir ajan basit bir işte 138 bin token harcadı; yetkileri sınırlayınca aynı iş 18 bine indi. Canlı demosu yok, GitHub'dan kuruluyor.",
+      "stack": [
+        "Node.js",
+        "Claude Code",
+        "Antigravity CLI",
+        "OpenCode",
+        "NVIDIA NIM"
+      ],
+      "tags": [
+        "Agentic AI",
+        "Agent Skill",
+        "Claude Code",
+        "Developer Tools",
+        "Open Source"
+      ],
+      "github": "https://github.com/sbugrayy/agent-orchestra",
+      "site": {
+        "short": "Yapay Zekâ Ajan Orkestrası",
+        "short_en": "AI Agent Orchestra",
+        "description": "Claude Code'u şef yapan Agent Skill: Antigravity kodu yazar, OpenCode salt okunur analist olur. Yetki sınırlarıyla aynı işte 138 bin yerine 18 bin token.",
+        "description_en": "An Agent Skill that makes Claude Code the conductor: Antigravity writes code, OpenCode acts as a read-only analyst. Tight permissions cut one task from 138k to 18k tokens.",
+        "stack": [
+          "Node.js",
+          "Claude Code",
+          "Antigravity",
+          "OpenCode"
+        ],
+        "year": "2026",
+        "category": "ai",
+        "featured": true
+      }
     },
     {
       "name": "BUĞRA.AI",
-      "aliases": ["dijital klon", "digital clone", "bu site", "bu portfolyo", "bu chatbot", "this site", "this website", "this portfolio", "this chatbot"],
+      "aliases": [
+        "dijital klon",
+        "digital clone",
+        "bu site",
+        "bu portfolyo",
+        "bu chatbot",
+        "this site",
+        "this website",
+        "this portfolio",
+        "this chatbot"
+      ],
       "short_description": "Ziyaretçilerin portfolyomu okumak yerine benim dijital klonumla sohbet ettiği, RAG tabanlı yapay zekâ avatarlı kişisel portfolyo sitesi.",
-      "long_description": "Şu an benimle (dijital klonumla) konuştuğun bu portfolyo sitesi. React ve Vite ile geliştirilen arayüzde Three.js ile sesin FFT verisine tepki veren 3D bir küre, Tone.js ile sohbet durumuna göre değişen 4 katmanlı prosedürel müzik, Framer Motion animasyonları ve Zustand state yönetimi var. FastAPI backend'de knowledge.json'dan derlenen kayıtlar yerel sentence-transformers embedding'leriyle ChromaDB'de indeksleniyor; sorular anlamsal ve anahtar kelime aramasını birleştiren hibrit retrieval ile ilgili kayıtlara bağlanıyor ve Evren API üzerindeki açık kaynak bir LLM ile birinci şahıs, kaynak kartlı yanıtlara dönüşüyor. Türkçe ve İngilizce yanıt veriyor; frontend ve backend kendi sunucumda Docker ile çalışıyor.",
-      "stack": ["React", "Vite", "JavaScript", "Three.js", "Tone.js", "Framer Motion", "Zustand", "Python", "FastAPI", "LangChain", "ChromaDB", "sentence-transformers", "Evren API", "Docker", "nginx", "Caddy"],
-      "tags": ["RAG", "LLM", "Portfolio", "Three.js", "FastAPI", "Digital Clone"],
+      "long_description": "Şu an benimle (dijital klonumla) konuştuğun bu portfolyo sitesi. React ve Vite ile geliştirilen arayüzde Three.js ile sesin FFT verisine tepki veren 3D bir küre, Tone.js ile sohbet durumuna göre değişen 4 katmanlı prosedürel müzik, Framer Motion animasyonları ve Zustand state yönetimi var. FastAPI backend'de knowledge.json'dan derlenen kayıtlar yerel sentence-transformers embedding'leriyle ChromaDB'de indeksleniyor; sorular anlamsal ve anahtar kelime aramasını birleştiren hibrit retrieval ile ilgili kayıtlara bağlanıyor ve Evren API üzerindeki açık kaynak bir LLM ile birinci şahıs, kaynak kartlı ve yazılırken akan yanıtlara dönüşüyor. Türkçe ve İngilizce yanıt veriyor; frontend ve backend kendi sunucumda Docker ile çalışıyor.",
+      "stack": [
+        "React",
+        "Vite",
+        "JavaScript",
+        "Three.js",
+        "Tone.js",
+        "Framer Motion",
+        "Zustand",
+        "Python",
+        "FastAPI",
+        "LangChain",
+        "ChromaDB",
+        "sentence-transformers",
+        "Evren API",
+        "Docker",
+        "nginx",
+        "Caddy"
+      ],
+      "tags": [
+        "RAG",
+        "LLM",
+        "Portfolio",
+        "Three.js",
+        "FastAPI",
+        "Digital Clone"
+      ],
       "github": "https://github.com/sbugrayy/Portfolio",
-      "url": "https://bugrayildirim.tr/"
+      "url": "https://bugrayildirim.tr/",
+      "site": {
+        "short": "Konuşan Portfolyo",
+        "short_en": "Conversational Portfolio",
+        "description": "Şu an gezdiğin site: portfolyomu okumak yerine dijital klonumla sohbet edebildiğin, RAG tabanlı kişisel sayfam.",
+        "description_en": "The site you are on: instead of just reading my portfolio, you can chat with my RAG-based digital clone.",
+        "stack": [
+          "React",
+          "Three.js",
+          "FastAPI",
+          "ChromaDB",
+          "Docker"
+        ],
+        "year": "2026",
+        "category": "ai",
+        "featured": true
+      }
+    },
+    {
+      "name": "Story-to-Music",
+      "aliases": [
+        "story to music",
+        "Suno",
+        "Udio",
+        "şarkı sözü",
+        "müzik üreten",
+        "hikayeden müzik"
+      ],
+      "short_description": "Türkçe bir metni Suno/Udio için müzik istemine ve yapılandırılmış şarkı sözüne çeviren MCP sunucusu.",
+      "long_description": "Türkçe hikâye ya da metin alıp Suno ve Udio gibi müzik üretim araçlarına verilecek istemi ve bölümlere ayrılmış şarkı sözünü üreten bir MCP (Model Context Protocol) sunucusu. İki ayrı görev için ince ayar (fine-tuning) yaptığım iki mT5-small modeli kullanıyor; eğitim verisini Ollama ile çoğalttım, eğitimi Kaggle T4 GPU'da yaptım. Python 3.11 ve mcp SDK ile yazıldı, Docker ile tamamen yerelde çalışıyor. Hugging Face Spaces'te bir demosu var.",
+      "stack": [
+        "Python",
+        "MCP",
+        "mT5",
+        "Hugging Face",
+        "Ollama",
+        "Docker"
+      ],
+      "tags": [
+        "MCP",
+        "Fine-tuning",
+        "NLP",
+        "mT5",
+        "Music Generation"
+      ],
+      "github": "https://github.com/sbugrayy/story-to-music",
+      "url": "https://huggingface.co/spaces/bugrayildirim/story-to-music",
+      "site": {
+        "short": "Metinden Müzik İstemi",
+        "short_en": "Text to Music Prompt",
+        "description": "Türkçe metni Suno/Udio istemine ve şarkı sözüne çeviren MCP sunucusu. İnce ayar yapılmış iki mT5-small modeliyle yerelde çalışıyor.",
+        "description_en": "An MCP server that turns Turkish text into Suno/Udio prompts and structured lyrics, running locally on two fine-tuned mT5-small models.",
+        "stack": [
+          "Python",
+          "MCP",
+          "mT5",
+          "Docker"
+        ],
+        "year": "2026",
+        "category": "ai",
+        "featured": true
+      }
+    },
+    {
+      "name": "Mdot",
+      "aliases": [
+        "markdown editör",
+        "markdown düzenleyici",
+        "markdown editor",
+        "markdown viewer"
+      ],
+      "short_description": "Windows, macOS ve Linux için 10 MB altında, hafif Markdown görüntüleyici ve düzenleyici.",
+      "long_description": "Rust tabanlı Tauri ve web arayüzüyle geliştirdiğim küçük bir masaüstü Markdown uygulaması; kurulum dosyaları 10 MB'ın altında. Sekmeler, Typora tarzı yerinde düzenleme, bölünmüş görünüm, KaTeX ile matematik ve Mermaid ile diyagram desteği, Türkçe ve İngilizce arayüz var. Windows, macOS ve Linux paketleri GitHub Actions ile üretiliyor. Canlı demosu yok; GitHub Releases sayfasından indirilebiliyor.",
+      "stack": [
+        "Tauri",
+        "TypeScript",
+        "CodeMirror",
+        "KaTeX",
+        "Mermaid",
+        "GitHub Actions"
+      ],
+      "tags": [
+        "Tauri",
+        "Markdown",
+        "Cross-platform",
+        "Open Source"
+      ],
+      "github": "https://github.com/sbugrayy/mdot",
+      "download": "https://github.com/sbugrayy/mdot/releases",
+      "site": {
+        "short": "Markdown Düzenleyici",
+        "short_en": "Markdown Editor",
+        "description": "Windows, macOS ve Linux için 10 MB altında Markdown görüntüleyici ve düzenleyici. Sekmeler, yerinde düzenleme, KaTeX ve Mermaid desteği.",
+        "description_en": "A sub-10 MB Markdown viewer and editor for Windows, macOS and Linux. Tabs, in-place editing, KaTeX and Mermaid support.",
+        "stack": [
+          "Tauri",
+          "TypeScript",
+          "GitHub Actions"
+        ],
+        "year": "2026",
+        "category": "desktop",
+        "featured": true
+      }
+    },
+    {
+      "name": "Vakit App",
+      "aliases": [
+        "vakit uygulaması",
+        "vakit-app",
+        "namaz vakti",
+        "namaz vakitleri",
+        "ezan vakti",
+        "prayer times",
+        "prayer app",
+        "kıble",
+        "qibla"
+      ],
+      "short_description": "Diyanet ile uyumlu ilçe bazlı namaz vakitleri ve kıble pusulası sunan Android uygulaması.",
+      "long_description": "Flutter ile geliştirdiğim Android telefon uygulaması. İlçe bazında Diyanet ile uyumlu namaz vakitlerini gösterir, 30 günlük vakti önbelleğe alıp internet yokken de çalışır. Kalan süre kalıcı bildirimde canlı geri sayımla görünür; kıble pusulası manyetik sapmaya göre düzeltilir. Kodu agent-orchestra ile kurduğum Claude Code + Antigravity düzeniyle yazdım (Ekim 2026).",
+      "stack": [
+        "Flutter",
+        "Dart",
+        "Android",
+        "flutter_bloc",
+        "dio",
+        "go_router"
+      ],
+      "tags": [
+        "Flutter",
+        "Android",
+        "Offline-first"
+      ],
+      "github": "https://github.com/sbugrayy/vakit-app",
+      "site": {
+        "short": "Namaz Vakitleri ve Kıble",
+        "short_en": "Prayer Times & Qibla",
+        "description": "Diyanet uyumlu ilçe bazlı namaz vakitleri ve kıble pusulası. Çevrimdışı çalışır, kalan süreyi bildirimde canlı sayar.",
+        "description_en": "District-level prayer times matching Diyanet, plus a qibla compass. Works offline with a live countdown notification.",
+        "stack": [
+          "Flutter",
+          "Dart",
+          "Android"
+        ],
+        "year": "2026",
+        "category": "mobile",
+        "featured": true
+      }
     },
     {
       "name": "İKA Kontrol Sistemi",
-      "aliases": ["İKA", "IkaApp", "insansız kara aracı", "UGV", "TEKNOFEST"],
+      "aliases": [
+        "İKA",
+        "IkaApp",
+        "insansız kara aracı",
+        "UGV",
+        "TEKNOFEST"
+      ],
       "short_description": "TEKNOFEST için geliştirilen çoklu kamera entegrasyonu, gerçek zamanlı veri senkronizasyonu ve uzaktan motor kontrolü sistemi.",
-      "long_description": "TEKNOFEST İKA yarışması için ATLAS Techworks bünyesinde geliştirilen savunma sanayi uygulamasıdır. PyQt6 tabanlı kontrol ve izleme sistemi, çoklu kamera entegrasyonu, Firebase ile gerçek zamanlı veri senkronizasyonu ve WebRTC video streaming içermektedir.",
-      "stack": ["PyQt6", "Firebase", "WebRTC", "Python", "JavaScript"],
-      "tags": ["WebRTC", "PyQt6", "Firebase", "Python", "Defense", "TEKNOFEST"],
-      "github": "https://github.com/sbugrayy/IkaApp"
+      "long_description": "TEKNOFEST İKA yarışması için ATLAS Techworks bünyesinde geliştirilen savunma sanayi uygulamasıdır. PyQt6 tabanlı kontrol ve izleme sistemi, çoklu kamera entegrasyonu, Firebase ile gerçek zamanlı veri senkronizasyonu ve WebRTC video streaming içermektedir. Araç üç kamera açısından Agora WebRTC ile izlenir; manuel, yarı otonom ve tam otonom sürüş modları vardır. TEKNOFEST İKA yarışmasında 9. olduk.",
+      "stack": [
+        "PyQt6",
+        "Firebase",
+        "WebRTC",
+        "Python",
+        "JavaScript"
+      ],
+      "tags": [
+        "WebRTC",
+        "PyQt6",
+        "Firebase",
+        "Python",
+        "Defense",
+        "TEKNOFEST"
+      ],
+      "achievement": "TEKNOFEST İKA 9.'luk",
+      "github": "https://github.com/sbugrayy/IkaApp",
+      "site": {
+        "short": "Savunma Sanayi Uygulaması",
+        "short_en": "Defense Industry App",
+        "description": "PyQt6 ile çok kameralı kontrol & izleme sistemi. Firebase + WebRTC akışı. Teknofest İKA 9.luğu",
+        "description_en": "Multi-camera control & monitoring system with PyQt6, Firebase, and WebRTC. Teknofest İKA 9th place.",
+        "stack": [
+          "PyQt6",
+          "Firebase",
+          "WebRTC",
+          "Python"
+        ],
+        "year": "2025",
+        "category": "desktop",
+        "featured": true,
+        "award": true
+      }
     },
     {
       "name": "Brain Tumor MRI Classification",
-      "aliases": ["Brain Tumor", "beyin tümör", "MRI"],
+      "aliases": [
+        "Brain Tumor",
+        "beyin tümör",
+        "MRI"
+      ],
       "short_description": "MRI görüntülerinden beyin tümörü sınıflandırması için CNN ve EfficientNetB0 tabanlı derin öğrenme modeli.",
       "long_description": "Akbank Deep Learning Bootcamp projesi kapsamında geliştirilmiştir. Veri artırma, hiperparametre optimizasyonu ve EarlyStopping/ReduceLROnPlateau callback'leriyle eğitilen model %84 doğrulama doğruluğuna ulaşmıştır. GradCAM ile karar alma süreçleri görselleştirilerek model açıklanabilirliği sağlanmış; karışıklık matrisi ve sınıflandırma raporuyla detaylı performans analizi yapılmıştır.",
-      "stack": ["Python", "TensorFlow", "Keras", "CNN", "EfficientNetB0", "GradCAM"],
-      "tags": ["CNN", "EfficientNetB0", "Deep Learning", "Medical Imaging", "GradCAM", "TensorFlow"],
+      "stack": [
+        "Python",
+        "TensorFlow",
+        "Keras",
+        "CNN",
+        "EfficientNetB0",
+        "GradCAM"
+      ],
+      "tags": [
+        "CNN",
+        "EfficientNetB0",
+        "Deep Learning",
+        "Medical Imaging",
+        "GradCAM",
+        "TensorFlow"
+      ],
+      "achievement": "Akbank Deep Learning Bootcamp",
       "github": "https://github.com/sbugrayy/Brain-Tumor-MRI-Akbank-Bootcamp",
-      "achievement": "Akbank Deep Learning Bootcamp"
+      "site": {
+        "short": "Tıbbi Görüntü Sınıflandırma",
+        "short_en": "Medical Image Classification",
+        "description": "CNN & EfficientNetB0 ile beyin tümörü MRI sınıflandırması. %84 doğruluk. Akbank DL Bootcamp.",
+        "description_en": "Brain tumor MRI classification with CNN & EfficientNetB0. 84% accuracy. Akbank DL Bootcamp.",
+        "stack": [
+          "Python",
+          "TensorFlow",
+          "EfficientNet"
+        ],
+        "year": "2025",
+        "category": "ai",
+        "featured": true
+      }
     },
     {
       "name": "Roket Yer İstasyonu",
-      "aliases": ["roket", "rocket", "yer istasyonu", "ground station", "TEKNOFEST"],
+      "aliases": [
+        "roket",
+        "rocket",
+        "yer istasyonu",
+        "ground station",
+        "TEKNOFEST"
+      ],
       "short_description": "Yüksek irtifa roketi için 3D görselleştirme ve çoklu seri port iletişimi olan gerçek zamanlı telemetri yer istasyonu.",
       "long_description": "Misya Havacılık ve Uzay Teknolojileri bünyesinde geliştirilen PyQt5 tabanlı gerçek zamanlı telemetri sistemi. 3D roket görselleştirme, çoklu seri port iletişimi, GPS, IMU ve çevresel sensör verileri entegrasyonu içermektedir.",
-      "stack": ["PyQt5", "Python", "OpenGL", "Arduino"],
-      "tags": ["PyQt5", "OpenGL", "Rocket", "Telemetry", "TEKNOFEST"],
-      "github": "https://github.com/sbugrayy/Ground-Station"
+      "stack": [
+        "PyQt5",
+        "Python",
+        "OpenGL",
+        "Arduino"
+      ],
+      "tags": [
+        "PyQt5",
+        "OpenGL",
+        "Rocket",
+        "Telemetry",
+        "TEKNOFEST"
+      ],
+      "github": "https://github.com/sbugrayy/Ground-Station",
+      "site": {
+        "short": "Telemetri Sistemi",
+        "short_en": "Telemetry System",
+        "description": "PyQt5 ile gerçek zamanlı roket telemetrisi, 3D görselleştirme ve çoklu sensör entegrasyonu.",
+        "description_en": "Real-time rocket telemetry with PyQt5, 3D visualization, and multi-sensor integration.",
+        "stack": [
+          "PyQt5",
+          "OpenGL",
+          "Python",
+          "Arduino"
+        ],
+        "year": "2025",
+        "category": "desktop",
+        "featured": true
+      }
     },
     {
       "name": "AdOptima",
-      "aliases": ["Google Ads", "bütçe optimizasyon", "budget optimization"],
+      "aliases": [
+        "Google Ads",
+        "bütçe optimizasyon",
+        "budget optimization"
+      ],
       "short_description": "Google Ads bütçe optimizasyon ve yönetim aracı. Coğrafi kısıtlar altında otomatik bütçe dağılımı yapıyor.",
       "long_description": "Python, Pandas, Gradio ve OpenPyXL teknolojileri kullanılarak geliştirilen web tabanlı veri işleme aracıdır. Coğrafi harcama kısıtları altında optimizasyon mantığı içeren performans tabanlı dinamik bütçe dağıtım algoritması tasarlanmıştır. Manuel bütçe yönetimini saniyeler içinde otomatize ediyor.",
-      "stack": ["Python", "Pandas", "Gradio", "OpenPyXL"],
-      "tags": ["Python", "Pandas", "Gradio", "Google Ads", "Budget Optimization"],
-      "github": ""
+      "stack": [
+        "Python",
+        "Pandas",
+        "Gradio",
+        "OpenPyXL"
+      ],
+      "tags": [
+        "Python",
+        "Pandas",
+        "Gradio",
+        "Google Ads",
+        "Budget Optimization"
+      ],
+      "site": {
+        "short": "Reklam Optimizasyonu",
+        "short_en": "Ad Budget Optimizer",
+        "description": "Google Ads bütçe optimizasyon aracı. Python, Pandas ve Gradio arayüzü.",
+        "description_en": "Google Ads budget optimization tool built with Python, Pandas, and a Gradio interface.",
+        "stack": [
+          "Python",
+          "Pandas",
+          "Gradio"
+        ],
+        "year": "2025",
+        "category": "ai",
+        "featured": true
+      }
     },
     {
       "name": "Quiz Creator AI",
-      "aliases": ["Quiz Creator", "quiz"],
+      "aliases": [
+        "Quiz Creator",
+        "quiz"
+      ],
       "short_description": "Verilen konudan yapay zeka ile çoktan seçmeli sorular üreten interaktif quiz uygulaması.",
       "long_description": "React tabanlı frontend ve Flask serverless backend kullanılarak geliştirilmiş, Google Gemini API entegrasyonuyla çalışan web uygulamasıdır. Kullanıcı tarafından belirlenen konu ve zorluk seviyesine göre 1-50 arası soru üretmektedir. Programlama sorularında kod örnekleri de sunulmaktadır. GSAP animasyonları ile modern bir kullanıcı arayüzüne sahip olup Vercel üzerinde deploy edilmiştir.",
-      "stack": ["React", "Flask", "Python", "Gemini AI", "GSAP"],
-      "tags": ["React", "Flask", "Python", "Gemini AI", "GSAP", "Vercel"],
+      "stack": [
+        "React",
+        "Flask",
+        "Python",
+        "Gemini AI",
+        "GSAP"
+      ],
+      "tags": [
+        "React",
+        "Flask",
+        "Python",
+        "Gemini AI",
+        "GSAP",
+        "Vercel"
+      ],
       "github": "https://github.com/sbugrayy/Quiz-Creator-AI",
-      "url": "https://quizcreatorai.vercel.app/"
+      "url": "https://quizcreatorai.vercel.app/",
+      "site": {
+        "short": "Eğitim Uygulaması",
+        "short_en": "Education App",
+        "description": "React, Flask ve Gemini API ile etkileşimli soru üretimi. Vercel'de yayında.",
+        "description_en": "Interactive quiz generation with React, Flask, and Gemini API. Live on Vercel.",
+        "stack": [
+          "React",
+          "Flask",
+          "Gemini API"
+        ],
+        "year": "2025",
+        "category": "web",
+        "featured": true
+      }
     },
     {
       "name": "Safir",
-      "aliases": ["EgeKaf"],
+      "aliases": [
+        "EgeKaf"
+      ],
       "short_description": "EgeKaf GameJam 2025'te 2.'lik kazanan 2D platform pixel art oyunu.",
       "long_description": "Unity ve C# ile geliştirilen 2D platform pixel art oyunudur. FL Studio ile özgün müzik de bestelendi. EgeKaf GameJam 2025'te 2.'lik elde edildi.",
-      "stack": ["Unity", "C#", "FL Studio"],
-      "tags": ["Unity", "C#", "Game Jam", "2D", "Pixel Art"],
+      "stack": [
+        "Unity",
+        "C#",
+        "FL Studio"
+      ],
+      "tags": [
+        "Unity",
+        "C#",
+        "Game Jam",
+        "2D",
+        "Pixel Art"
+      ],
+      "achievement": "EgeKaf GameJam 2025 2.'lik",
       "github": "https://github.com/llmergenll/AnlyanPolis",
       "url": "https://lmergenl.itch.io/safir",
-      "achievement": "EgeKaf GameJam 2025 2.'lik"
+      "site": {
+        "short": "2D Pixel Art Platformer",
+        "short_en": "2D Pixel Art Platformer",
+        "description": "Unity ile geliştirilen 2D piksel sanat platformer oyunu. EgeKaf GameJam — 2. yer.",
+        "description_en": "Unity 2D pixel art platformer. EgeKaf GameJam — 2nd place.",
+        "stack": [
+          "Unity",
+          "C#",
+          "Pixel Art"
+        ],
+        "year": "2025",
+        "category": "game",
+        "featured": true,
+        "award": true
+      }
     },
     {
       "name": "Time Machine",
-      "aliases": ["Zaman Makinesi", "GNG Jam", "GNGjam"],
+      "aliases": [
+        "Zaman Makinesi",
+        "GNG Jam",
+        "GNGjam"
+      ],
       "short_description": "GNG Jam'de 48 saatte geliştirilen 3.'lük kazanan zaman yolculuğu macera oyunu.",
       "long_description": "Taş Devri'ne kazara ışınlanan Hikmet'in kendi çağına dönüş macerasını konu alan 2D oyundur. GNG Jam kapsamında 48 saatlik maratonda Unity ile geliştirilmiş ve takım olarak 3.'lük elde edilmiştir.",
-      "stack": ["Unity", "C#"],
-      "tags": ["Unity", "C#", "Game Jam", "2D", "Adventure"],
+      "stack": [
+        "Unity",
+        "C#"
+      ],
+      "tags": [
+        "Unity",
+        "C#",
+        "Game Jam",
+        "2D",
+        "Adventure"
+      ],
+      "achievement": "GNG Jam 3.'lük",
       "github": "https://github.com/sbugrayy/GNGjam",
       "url": "https://fiuby.com/games/timemachine",
-      "achievement": "GNG Jam 3.'lük"
+      "site": {
+        "short": "Zaman Yolculuğu Macerası",
+        "short_en": "Time Travel Adventure",
+        "description": "GNG Jam kapsamında 48 saatte geliştirilen, Unity tabanlı 2D oyun. 3. yer.",
+        "description_en": "Unity 2D game developed in 48 hours at GNG Jam. 3rd place.",
+        "stack": [
+          "Unity",
+          "C#",
+          "2D"
+        ],
+        "year": "2025",
+        "category": "game",
+        "featured": true,
+        "award": true
+      }
     },
     {
       "name": "Hızlı Gol",
-      "aliases": ["futbol oyunu", "football game", "internet-futbol-game"],
+      "aliases": [
+        "futbol oyunu",
+        "football game",
+        "internet-futbol-game"
+      ],
       "short_description": "İki kişilik web tabanlı klavye kontrollu futbol oyunu — tamamen tarayıcıda çalışıyor.",
       "long_description": "HTML, CSS ve JavaScript ile geliştirilmiş, iki oyuncunun aynı klavyeyle oynayabildiği web tabanlı futbol oyunudur.",
-      "stack": ["HTML", "CSS", "JavaScript", "FL Studio"],
-      "tags": ["HTML", "CSS", "JavaScript", "Game", "Web"],
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "FL Studio"
+      ],
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Game",
+        "Web"
+      ],
       "github": "https://github.com/sbugrayy/internet-futbol-game",
-      "url": "https://sbugrayy.github.io/internet-futbol-game/"
+      "url": "https://sbugrayy.github.io/internet-futbol-game/",
+      "site": {
+        "short": "Web Futbol Oyunu",
+        "short_en": "Web Football Game",
+        "description": "İki kişilik web tabanlı klavye kontrollu futbol oyunu. Tamamen tarayıcıda çalışıyor.",
+        "description_en": "Two-player keyboard-controlled football game. Runs entirely in the browser.",
+        "stack": [
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "FL Studio"
+        ],
+        "year": "2024",
+        "category": "game"
+      }
     },
     {
       "name": "Terlikçi",
-      "aliases": ["Teknokent GameJam"],
+      "aliases": [
+        "Teknokent GameJam"
+      ],
       "short_description": "Balıkesir Teknokent GameJam 2025'te geliştirilen 2D pixel art oyunu.",
       "long_description": "Balıkesir Teknokent GameJam 2025 kapsamında Unity ve C# ile geliştirilen 2D pixel art oyunudur. FL Studio ile özgün müzik bestelendi.",
-      "stack": ["Unity", "C#", "FL Studio"],
-      "tags": ["Unity", "C#", "Game Jam", "2D", "Pixel Art"],
-      "github": "https://github.com/sbugrayy/Terlikci"
+      "stack": [
+        "Unity",
+        "C#",
+        "FL Studio"
+      ],
+      "tags": [
+        "Unity",
+        "C#",
+        "Game Jam",
+        "2D",
+        "Pixel Art"
+      ],
+      "github": "https://github.com/sbugrayy/Terlikci",
+      "site": {
+        "short": "2D Pixel Art Oyun",
+        "short_en": "2D Pixel Art Game",
+        "description": "Balıkesir Teknokent GameJam 2025'te geliştirilen 2D pixel art oyunu.",
+        "description_en": "2D pixel art game developed at Balıkesir Teknokent GameJam 2025.",
+        "stack": [
+          "Unity",
+          "C#",
+          "FL Studio"
+        ],
+        "year": "2025",
+        "category": "game"
+      }
     },
     {
       "name": "Farm Game",
-      "aliases": ["çiftlik oyunu", "hyper casual"],
+      "aliases": [
+        "çiftlik oyunu",
+        "hyper casual"
+      ],
       "short_description": "3D izometrik hyper casual oyun. Udemy kursu ile geliştirildi.",
       "long_description": "Unity ve C# ile geliştirilen 3D izometrik hyper casual çiftlik oyunudur. Udemy Android Hyper Casual Game Development kursu kapsamında üretilmiştir.",
-      "stack": ["Unity", "C#", "FL Studio"],
-      "tags": ["Unity", "C#", "3D", "Hyper Casual", "Mobile"],
-      "github": "https://github.com/sbugrayy/Farm-Game"
-    },
-    {
-      "name": "Appreciation",
-      "aliases": ["teşekkür sitesi"],
-      "short_description": "Kariyer Pusulası zirvesi koordinasyon ekibindeki arkadaşlarıma teşekkür için hazırladığım web sitesi.",
-      "long_description": "Kariyer Pusulası etkinliğinde koordinasyon ekibinde yer alan arkadaşlarımı onurlandırmak amacıyla sıfırdan tasarlanmış statik bir web sitesidir. HTML, CSS ve JavaScript ile geliştirilmiş olup etkinliğe özel marka görselleri kullanılmıştır.",
-      "stack": ["HTML", "CSS", "JavaScript"],
-      "tags": ["HTML", "CSS", "JavaScript", "Web"],
-      "github": "https://github.com/sbugrayy/Appreciation",
-      "url": "https://sbugrayy.github.io/Appreciation/"
+      "stack": [
+        "Unity",
+        "C#",
+        "FL Studio"
+      ],
+      "tags": [
+        "Unity",
+        "C#",
+        "3D",
+        "Hyper Casual",
+        "Mobile"
+      ],
+      "github": "https://github.com/sbugrayy/Farm-Game",
+      "site": {
+        "short": "3D Hyper Casual Oyun",
+        "short_en": "3D Hyper Casual Game",
+        "description": "3D izometrik hyper casual çiftlik oyunu. Udemy kursu ile geliştirildi.",
+        "description_en": "3D isometric hyper casual farm game. Developed via Udemy course.",
+        "stack": [
+          "Unity",
+          "C#",
+          "FL Studio"
+        ],
+        "year": "2024",
+        "category": "game"
+      }
     },
     {
       "name": "Portfolyo Web Sitesi",
-      "aliases": ["Musa Yücesan", "portfolio-musa"],
+      "aliases": [
+        "Musa Yücesan",
+        "portfolio-musa"
+      ],
       "short_description": "Musa Yücesan için yapılan modern ve responsive portfolyo web sitesi.",
       "long_description": "React, JavaScript, HTML ve CSS kullanılarak geliştirilen modern ve responsive portfolyo web sitesidir.",
-      "stack": ["React", "JavaScript", "HTML", "CSS"],
-      "tags": ["React", "Portfolio", "Web"],
+      "stack": [
+        "React",
+        "JavaScript",
+        "HTML",
+        "CSS"
+      ],
+      "tags": [
+        "React",
+        "Portfolio",
+        "Web"
+      ],
       "github": "https://github.com/sbugrayy/portfolio-musa",
-      "url": "https://musayucesan.vercel.app/"
+      "url": "https://musayucesan.vercel.app/",
+      "site": {
+        "short": "Müşteri Portfolyosu",
+        "short_en": "Client Portfolio",
+        "description": "Musa Yücesan için yapılan modern ve responsive portfolyo web sitesi.",
+        "description_en": "Modern responsive portfolio website built for Musa Yücesan.",
+        "stack": [
+          "React",
+          "JavaScript",
+          "HTML",
+          "CSS"
+        ],
+        "year": "2024",
+        "category": "web"
+      }
     },
     {
-      "name": "Tobacco App",
-      "aliases": ["Tobacco", "tütün"],
-      "short_description": "Küçük işletmeler için veritabanı yönetimi ve kayıt uygulaması.",
-      "long_description": "PyQt5 ve SQL kullanılarak geliştirilen küçük işletmelere yönelik stok ve kayıt yönetimi masaüstü uygulamasıdır.",
-      "stack": ["PyQt5", "SQL", "Python"],
-      "tags": ["PyQt5", "SQL", "Desktop", "Database"],
-      "github": "https://github.com/sbugrayy/Tobacco-App"
-    },
-    {
-      "name": "Notepad",
-      "aliases": ["metin düzenleyici", "text editor"],
-      "short_description": "Notepad++ benzeri özelliklere sahip masaüstü metin düzenleyici uygulaması.",
-      "long_description": "PyQt5 ve QtDesigner ile geliştirilmiş, Notepad++ benzeri arayüze sahip masaüstü metin düzenleyici uygulamasıdır.",
-      "stack": ["PyQt5", "Python", "QtDesigner"],
-      "tags": ["PyQt5", "Desktop", "Text Editor"],
-      "github": "https://github.com/sbugrayy/Notepad"
-    },
-    {
-      "name": "Hava Durumu",
-      "aliases": ["weather app", "OpenWeatherMap"],
-      "short_description": "OpenWeatherMap API ile çalışan masaüstü hava durumu uygulaması. Hem C# hem Python versiyonu mevcut.",
-      "long_description": "OpenWeatherMap API entegrasyonuyla çalışan masaüstü hava durumu uygulamasıdır. Hem PyQt5 (Python) hem de C# olmak üzere iki farklı versiyonu bulunmaktadır.",
-      "stack": ["PyQt5", "C#", "API"],
-      "tags": ["PyQt5", "C#", "Desktop", "API", "Weather"],
-      "github": "https://github.com/sbugrayy/Weather-App-Python"
+      "name": "Appreciation",
+      "aliases": [
+        "teşekkür sitesi"
+      ],
+      "short_description": "Kariyer Pusulası zirvesi koordinasyon ekibindeki arkadaşlarıma teşekkür için hazırladığım web sitesi.",
+      "long_description": "Kariyer Pusulası etkinliğinde koordinasyon ekibinde yer alan arkadaşlarımı onurlandırmak amacıyla sıfırdan tasarlanmış statik bir web sitesidir. HTML, CSS ve JavaScript ile geliştirilmiş olup etkinliğe özel marka görselleri kullanılmıştır.",
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Web"
+      ],
+      "github": "https://github.com/sbugrayy/Appreciation",
+      "url": "https://sbugrayy.github.io/Appreciation/",
+      "site": {
+        "short": "Teşekkür Web Sitesi",
+        "short_en": "Thank You Website",
+        "description": "Kariyer Pusulası koordinasyon ekibine teşekkür için hazırlanan statik web sitesi.",
+        "description_en": "Static website built to honor the Kariyer Pusulası coordination team.",
+        "stack": [
+          "HTML",
+          "CSS",
+          "JavaScript"
+        ],
+        "year": "2026",
+        "category": "web"
+      }
     }
   ],
-
   "experience": [
     {
       "company": "Cats Bilişim (Cats Software Development)",
-      "position": "Back-end Developer Stajyeri",
-      "aliases": ["Cats"],
-      "date": "Haziran 2026 – Günümüz",
-      "description": "Cats Bilişim bünyesinde Back-end Developer Stajyeri olarak Türkiye'den uzaktan çalışıyorum. Şirketin mevcut kurumsal CRM'inin SQL Server veritabanı üzerine, mobil istemciye hizmet veren bir ASP.NET Core Web API katmanı geliştirdim; EF Core ile database-first çalıştım ve mevcut ASP.NET Identity hesaplarının üzerine mobil oturum için JWT ürettim. Yazma uçlarına geçmeden önce tüm salt-okunur uçları Flutter'a bağlayıp gerçek veriyle doğrulayarak veri bozulma riskini kontrol altında tuttum. Mobil tarafta Flutter (flutter_bloc, go_router, dio) ile cari, ürün, teklif, sözleşme, proje, tahsilat, masraf, görev ve e-fatura akışlarını tek bir uygulamada topladım; teklif PDF üretimi, banka hesabı eşleştirmeli tahsilat takibi ve proje maliyet yönetimi modüllerini uçtan uca teslim ettim. Veri tutarlılığı kontrolleri sırasında hiçbir banka hesabına bağlı olmayan 10 binlerce TL'lik tahsilatı tespit edip düzelttim. Cats Bilişim, modern teknolojileri takip ederek ve modern donanım ile iletişim teknolojileriyle entegre çalışarak kamu ve özel sektör kurumlarına yönelik kurumsal yazılım çözümleri geliştiren, genç ve dinamik kadrosuyla çözüm ortaklığına dayalı hizmet sunan bir yazılım şirketidir."
+      "position": "Yazılım Mühendisi Stajyeri",
+      "aliases": [
+        "Cats"
+      ],
+      "start": "2026-07",
+      "end": "2026-09",
+      "description": "Cats Bilişim'deki yazılım mühendisliği stajımı Temmuz–Eylül 2026 arasında tamamladım. Şirketin mevcut kurumsal CRM'inin SQL Server veritabanı üzerine, mobil istemciye hizmet veren bir ASP.NET Core Web API katmanı geliştirdim; EF Core ile database-first çalıştım ve mevcut ASP.NET Identity hesaplarının üzerine mobil oturum için JWT ürettim. Yazma uçlarına geçmeden önce tüm salt-okunur uçları Flutter'a bağlayıp gerçek veriyle doğrulayarak veri bozulma riskini kontrol altında tuttum. Mobil tarafta Flutter (flutter_bloc, go_router, dio) ile cari, ürün, teklif, sözleşme, proje, tahsilat, masraf, görev ve e-fatura akışlarını tek bir uygulamada topladım; teklif PDF üretimi, banka hesabı eşleştirmeli tahsilat takibi ve proje maliyet yönetimi modüllerini uçtan uca teslim ettim. Veri tutarlılığı kontrolleri sırasında hiçbir banka hesabına bağlı olmayan 10 binlerce TL'lik tahsilatı tespit edip düzelttim. Sürekli entegrasyonu GitHub Actions ile kurdum. Cats Bilişim, modern teknolojileri takip ederek ve modern donanım ile iletişim teknolojileriyle entegre çalışarak kamu ve özel sektör kurumlarına yönelik kurumsal yazılım çözümleri geliştiren, genç ve dinamik kadrosuyla çözüm ortaklığına dayalı hizmet sunan bir yazılım şirketidir.",
+      "site": {
+        "company": "Cats Bilişim",
+        "company_en": "Cats Software Development",
+        "role": "Yazılım Mühendisi Stajyeri",
+        "role_en": "Software Engineer Intern",
+        "bullets": [
+          "Mevcut kurumsal CRM'in SQL Server veritabanı üzerine, mobil istemciye hizmet veren bir ASP.NET Core Web API katmanı geliştirme.",
+          "EF Core ile database-first çalışma; mevcut ASP.NET Identity hesaplarının üzerine mobil oturum için JWT üretme.",
+          "Okuma uçlarını Flutter'a bağlayıp doğruladıktan sonra yazma (POST/PUT/DELETE) uçlarına geçerek veri bozulma riskini kontrol altında tutma.",
+          "Flutter (bloc, go_router, dio) ile cari, teklif, sözleşme, proje, tahsilat, masraf ve e-fatura akışlarını tek bir mobil uygulamada toplama.",
+          "Teklif PDF üretimi, banka hesabı eşleştirmeli tahsilat takibi ve proje maliyet yönetimi modüllerini uçtan uca teslim etme.",
+          "Hiçbir banka hesabına bağlı olmayan 10 binlerce TL'lik tahsilatı tespit edip düzeltme."
+        ],
+        "bullets_en": [
+          "Built an ASP.NET Core Web API layer on top of the existing corporate CRM's SQL Server database to serve a mobile client.",
+          "Worked database-first with EF Core; issued JWTs for mobile sessions on top of existing ASP.NET Identity accounts.",
+          "Wired and verified read endpoints in Flutter before moving to write endpoints (POST/PUT/DELETE), keeping data-corruption risk contained.",
+          "Unified customer, quote, contract, project, collection, expense, and e-invoice flows into a single Flutter app (bloc, go_router, dio).",
+          "Delivered quote-PDF generation, bank-account-matched collection tracking, and project cost management end to end.",
+          "Detected and corrected tens of thousands of TRY in collections that were not linked to any bank account."
+        ],
+        "tags": [
+          "ASP.NET Core",
+          "SQL Server",
+          "EF Core",
+          "Flutter",
+          "JWT",
+          "GitHub Actions"
+        ],
+        "tags_en": [
+          "ASP.NET Core",
+          "SQL Server",
+          "EF Core",
+          "Flutter",
+          "JWT",
+          "GitHub Actions"
+        ]
+      },
+      "location": "Balıkesir"
     },
     {
       "company": "Microsoft",
       "position": "AI Engineer Stajyeri",
-      "aliases": ["AI Innovators"],
-      "date": "Haziran 2026 – Temmuz 2026",
-      "description": "Microsoft AI Innovators Staj Programı kapsamında, .NET 10 (ASP.NET Core Minimal API), Microsoft Foundry Local ve Semantic Kernel kullanarak KVKK'ya uygun, %100 cihaz üzerinde çalışan agentic bir RAG doküman zekâsı platformu geliştirdim (repo: foundry-local-rag-agent). Word, PDF ve Excel belgelerinde \"bu bilgi nerede geçiyor?\" sorusunu çözdüm; benzerlik eşiği ve @bahsetme sözdizimiyle alakasız belge sızıntısını azalttım. Bindirmeli parçalama, qwen3-embedding-0.6b ile embedding üretimi ve SQLite'ta kalıcı saklama içeren tamamen yerel bir veri alım hattı kurdum; cosine similarity tabanlı bilgi getirmeyi uyguladım ve phi-4-mini ile kaynak referanslı yanıtlar ürettim. Küçük modellerde native tool-calling güvenilmez olduğu için Semantic Kernel üzerinde JSON router tabanlı agentic yönlendirme tasarlayarak sorguları RAG, özetleme ve rapor üretimine dağıttım. QuestPDF, OpenXML ve ClosedXML ile indirilebilir Word/Excel/PDF raporları ürettim. SSE akışlı yanıtlarla ilk çıktı süresini 8 saniyeye indirdim; CPU/GPU/NPU donanım hızlandırmasıyla çalışan Türkçe web arayüzü, uçtan uca test süreci ve kapsamlı proje dokümantasyonu teslim ettim. Türkiye'den uzaktan çalıştım."
+      "aliases": [
+        "AI Innovators"
+      ],
+      "start": "2026-06",
+      "end": "2026-07",
+      "description": "Microsoft AI Innovators Staj Programı kapsamında, .NET 10 (ASP.NET Core Minimal API), Microsoft Foundry Local ve Semantic Kernel kullanarak KVKK'ya uygun, %100 cihaz üzerinde çalışan agentic bir RAG doküman zekâsı platformu geliştirdim (repo: foundry-local-rag-agent). Word, PDF ve Excel belgelerinde \"bu bilgi nerede geçiyor?\" sorusunu çözdüm; benzerlik eşiği ve @bahsetme sözdizimiyle alakasız belge sızıntısını azalttım. Bindirmeli parçalama, qwen3-embedding-0.6b ile embedding üretimi ve SQLite'ta kalıcı saklama içeren tamamen yerel bir veri alım hattı kurdum; cosine similarity tabanlı bilgi getirmeyi uyguladım ve phi-4-mini ile kaynak referanslı yanıtlar ürettim. Küçük modellerde native tool-calling güvenilmez olduğu için Semantic Kernel üzerinde JSON router tabanlı agentic yönlendirme tasarlayarak sorguları RAG, özetleme ve rapor üretimine dağıttım. QuestPDF, OpenXML ve ClosedXML ile indirilebilir Word/Excel/PDF raporları ürettim. SSE akışlı yanıtlarla ilk çıktı süresini 8 saniyeye indirdim; CPU/GPU/NPU donanım hızlandırmasıyla çalışan Türkçe web arayüzü, uçtan uca test süreci ve kapsamlı proje dokümantasyonu teslim ettim. Türkiye'den uzaktan çalıştım.",
+      "site": {
+        "company": "Microsoft",
+        "company_en": "Microsoft",
+        "role": "AI Engineer Stajyeri",
+        "role_en": "AI Engineer Intern",
+        "bullets": [
+          "Microsoft AI Innovators Staj Programı kapsamında, .NET 10 ve Microsoft Foundry Local ile KVKK'ya uygun, %100 cihaz üzerinde çalışan agentic bir RAG doküman zekâsı platformu geliştirme.",
+          "Word, PDF ve Excel belgelerinde “bu bilgi nerede geçiyor?” sorusunu çözme; benzerlik eşiği ve @bahsetme sözdizimiyle alakasız belge sızıntısını azaltma.",
+          "Bindirmeli parçalama (chunking), qwen3-embedding-0.6b ile embedding üretimi ve SQLite'ta kalıcı saklama içeren tamamen yerel bir ingestion pipeline'ı kurma.",
+          "Semantic Kernel üzerinde JSON router tabanlı agentic yönlendirme tasarlayarak sorguları RAG, özetleme ve rapor üretimine dağıtma — küçük modellerde güvenilmez olan native tool-calling'e ihtiyaç bırakmama.",
+          "phi-4-mini ile kaynak referanslı yanıtlar üretme; QuestPDF, OpenXML ve ClosedXML ile indirilebilir Word/Excel/PDF raporları oluşturma.",
+          "SSE akışlı yanıtlarla ilk çıktı süresini 8 saniyeye indirme; CPU/GPU/NPU hızlandırmasıyla çalışan Türkçe web arayüzü, uçtan uca test ve kapsamlı dokümantasyon teslim etme."
+        ],
+        "bullets_en": [
+          "Built a KVKK-compliant, 100% on-device agentic RAG document-intelligence platform with .NET 10 and Microsoft Foundry Local, as part of the Microsoft AI Innovators Internship Program.",
+          "Solved “where is this information mentioned?” across Word, PDF, and Excel files; cut irrelevant-document leakage with a similarity threshold and @mention scoping.",
+          "Built a fully local ingestion pipeline: overlapping chunking, embeddings via qwen3-embedding-0.6b, and persistent storage in SQLite.",
+          "Designed JSON-router agentic orchestration on Semantic Kernel to route queries to RAG, summarization, or report generation — removing the need for native tool-calling, which is unreliable in small models.",
+          "Produced source-cited answers with phi-4-mini and downloadable Word/Excel/PDF reports via QuestPDF, OpenXML, and ClosedXML.",
+          "Cut time-to-first-token to 8 seconds with SSE streaming; delivered a Turkish web UI with CPU/GPU/NPU acceleration, end-to-end testing, and full documentation."
+        ],
+        "tags": [
+          ".NET 10",
+          "C#",
+          "Semantic Kernel",
+          "Foundry Local",
+          "RAG",
+          "SQLite"
+        ],
+        "tags_en": [
+          ".NET 10",
+          "C#",
+          "Semantic Kernel",
+          "Foundry Local",
+          "RAG",
+          "SQLite"
+        ]
+      },
+      "location": "Uzaktan",
+      "location_en": "Remote"
     },
     {
       "company": "HUAWEI Student Developers (HSD) Türkiye",
-      "position": "Medium Komitesi Başkan Yardımcısı",
-      "aliases": ["Huawei", "Medium Komitesi"],
-      "date": "Ocak 2026 – Günümüz",
-      "description": "Huawei Türkiye Medium platformunun stratejik ve operasyonel yönetimine katkı sağlıyorum. HSD gönüllü üniversite öğrencilerinin yazdığı içerikler için editöryal iş akışını koordine ediyorum. Öğrenci yazarlara mentörlük yaparak teknik yazım ve analitik becerilerini geliştiriyorum. Yüksek kaliteli içerik standartlarını korumak için editöryal takvim yönetimi yapıyorum."
+      "position": "Medium Komitesi Başkan Yardımcısı (gönüllü)",
+      "aliases": [
+        "Huawei",
+        "Medium Komitesi",
+        "HSD Türkiye"
+      ],
+      "start": "2026-01",
+      "description": "Huawei Türkiye Medium platformunun stratejik ve operasyonel yönetimine katkı sağlıyorum. HSD gönüllü üniversite öğrencilerinin yazdığı içerikler için editöryal iş akışını koordine ediyorum. Öğrenci yazarlara mentörlük yaparak teknik yazım ve analitik becerilerini geliştiriyorum. Yüksek kaliteli içerik standartlarını korumak için editöryal takvim yönetimi yapıyorum.",
+      "site": {
+        "company": "HUAWEI Student Developers",
+        "role": "Medium Komitesi Başkan Yardımcısı",
+        "role_en": "Medium Committee Vice Lead",
+        "bullets": [
+          "Huawei Türkiye'nin Medium platformunun stratejik ve operasyonel yönetimine katkıda bulunma.",
+          "HSD gönüllü üniversite öğrencilerinin yazdığı içerikler için editöryal iş akışını koordine etme.",
+          "Öğrenci yazarlara mentorluk yaparak teknik yazım ve analitik becerilerini geliştirme.",
+          "Yüksek kaliteli içerik standartlarını korumak için editöryal takvim yönetimi."
+        ],
+        "bullets_en": [
+          "Contributing to the strategic and operational management of Huawei Turkey's Medium platform.",
+          "Coordinating the editorial workflow for content written by HSD volunteer university students.",
+          "Mentoring student writers to develop their technical writing and analytical skills.",
+          "Managing the editorial calendar to maintain high-quality content standards."
+        ],
+        "tags": [
+          "Editörlük",
+          "İçerik",
+          "Mentorluk"
+        ],
+        "tags_en": [
+          "Editing",
+          "Content",
+          "Mentoring"
+        ]
+      }
     },
     {
       "company": "HUAWEI Student Developers (HSD) Türkiye",
       "position": "Kampüs Elçisi — Balıkesir",
-      "aliases": ["Huawei", "Kampüs Elçisi", "Campus Ambassador", "HSD Balıkesir"],
-      "date": "Eylül 2025 – Günümüz",
-      "description": "Huawei ekosisteminde edindiğim sertifikalar: HCCDA-Cloud Native, HCCDA-AI, HCCDA-Tech Essentials, HCSD Campus Ambassador ve Huawei Cloud AI Bootcamp. Balıkesir Üniversitesi'nde HSD Balıkesir topluluğunu kurdum ve yönetiyorum. 30+ kişilik bir çekirdek takım kurarak 4 komite halinde yapılandırdım. Unides projesi olan Kariyer Pusulası Zirvesi'ni organize ettim. BAUNTECH Start ve Yazan Zeka programlarında üç yapay zeka takımına mentörlük yaparak yazılım geliştirme süreçlerini yönettim. AppJam'25 yarışmasında mobil uygulama geliştirerek 48 saatlik hackathonda takım olarak 2.'lik, GNG Jam'de Unity tabanlı oyun geliştirerek 48 saatlik game jam'de takım olarak 3.'lük elde ettim. Öğrencileri HCCDA ve Huawei Bootcamp gibi global sertifika programlarına yönlendirdim."
+      "aliases": [
+        "Huawei",
+        "Kampüs Elçisi",
+        "Campus Ambassador",
+        "HSD Balıkesir"
+      ],
+      "start": "2025-09",
+      "end": "2026-09",
+      "description": "Huawei ekosisteminde edindiğim sertifikalar: HCCDA-Cloud Native, HCCDA-AI, HCCDA-Tech Essentials, HCSD Campus Ambassador ve Huawei Cloud AI Bootcamp. Balıkesir Üniversitesi'nde HSD Balıkesir topluluğunu kurdum ve Eylül 2025 – Eylül 2026 arasında yönettim; görevimi tamamladım. 30+ kişilik bir çekirdek takım kurarak 4 komite halinde yapılandırdım. Unides projesi olan Kariyer Pusulası Zirvesi'ni 200'den fazla katılımcıyla organize ettim. Dönem boyunca 6 organizasyon, 34 Medium yazısı ve 5 YouTube yayını çıkardık. BAUNTECH Start ve Yazan Zeka programlarında üç yapay zeka takımına mentörlük yaparak yazılım geliştirme süreçlerini yönettim. AppJam'25 yarışmasında mobil uygulama geliştirerek 48 saatlik hackathonda takım olarak 2.'lik, GNG Jam'de Unity tabanlı oyun geliştirerek 48 saatlik game jam'de takım olarak 3.'lük elde ettim. Öğrencileri HCCDA ve Huawei Bootcamp gibi global sertifika programlarına yönlendirdim.",
+      "site": {
+        "company": "HUAWEI Student Developers",
+        "role": "Kampüs Elçisi",
+        "role_en": "Campus Ambassador",
+        "bullets": [
+          "HSD Balıkesir'i kurarak 30+ kişilik çekirdek takımı 4 komite halinde yapılandırma.",
+          "Unides destekli Kariyer Pusulası Zirvesi'ni 200+ katılımcıyla organize etme; dönem boyunca 6 organizasyon, 34 Medium yazısı ve 5 YouTube yayını.",
+          "BAUNTECH Start ve Yazan Zeka programlarında 3 yapay zeka takımına mentörlük.",
+          "AppJam'25 yarışmasında mobil uygulama geliştirme, 48 saatlik hackathonda takım olarak 2.'lik.",
+          "GNG Jam'de Unity tabanlı oyun geliştirme, 48 saatlik game jam'de takım olarak 3.'lük.",
+          "HCCDA ve Huawei Bootcamp gibi global sertifika programlarına yönlendirme."
+        ],
+        "bullets_en": [
+          "Founded HSD Balıkesir and structured a 30+ member core team across 4 committees.",
+          "Organized the Unides-backed Kariyer Pusulası Summit with 200+ attendees; 6 events, 34 Medium articles and 5 YouTube broadcasts over the term.",
+          "Mentored 3 AI teams in the BAUNTECH Start and Yazan Zeka programs.",
+          "Developed a mobile app at AppJam'25, placing 2nd in a 48-hour hackathon.",
+          "Developed a Unity-based game at GNG Jam, placing 3rd in a 48-hour game jam.",
+          "Directed members toward global certification programs like HCCDA and Huawei Bootcamp."
+        ],
+        "tags": [
+          "Unity",
+          "C#",
+          "Liderlik",
+          "Hackathon"
+        ],
+        "tags_en": [
+          "Unity",
+          "C#",
+          "Leadership",
+          "Hackathon"
+        ]
+      }
     },
     {
       "company": "TNC Group Şirketleri",
       "position": "IT Stajyer",
-      "aliases": ["TNC"],
-      "date": "Ağustos 2025 – Eylül 2025",
-      "description": "Bilgi Teknolojileri departmanında uygulamalı IT becerileri üzerine staj yaptım. Python, Excel, Photoshop ve AutoCAD eğitimlerini başarıyla tamamladım. Eğitim sonucu 4 IT projesi geliştirerek güçlü tasarım becerilerimi sergiledim."
+      "aliases": [
+        "TNC"
+      ],
+      "start": "2025-08",
+      "end": "2025-09",
+      "description": "Bilgi Teknolojileri departmanında uygulamalı IT becerileri üzerine staj yaptım. Python, Excel, Photoshop ve AutoCAD eğitimlerini başarıyla tamamladım. Eğitim sonucu 4 IT projesi geliştirerek güçlü tasarım becerilerimi sergiledim.",
+      "site": {
+        "company": "TNC Group",
+        "role": "IT Stajyeri",
+        "role_en": "IT Intern",
+        "bullets": [
+          "Bilgi Teknolojileri departmanında uygulamalı IT becerileri üzerine staj.",
+          "Python, Excel, Photoshop ve AutoCAD eğitimlerini başarıyla tamamlama.",
+          "Eğitim sonucu 4 IT projesi geliştirerek güçlü tasarım becerilerini sergileme."
+        ],
+        "bullets_en": [
+          "Completed an internship focused on hands-on IT skills in the Information Technology department.",
+          "Successfully completed training in Python, Excel, Photoshop, and AutoCAD.",
+          "Developed 4 IT projects demonstrating strong design skills."
+        ],
+        "tags": [
+          "Python",
+          "IT",
+          "AutoCAD"
+        ]
+      }
     },
     {
       "company": "ATLAS Techworks",
       "position": "Yazılım Takım Üyesi",
-      "aliases": ["ATLAS"],
-      "date": "Temmuz 2025 – Eylül 2025",
-      "description": "TEKNOFEST İKA yarışması için rekabetçi bir takımda yazılım geliştirici olarak çalıştım. PyQt6 tabanlı kontrol ve izleme sistemi geliştirdim — çoklu kamera entegrasyonu ile. Firebase ile gerçek zamanlı veri senkronizasyonu ve WebRTC akışı uyguladım. Uzaktan motor kontrolü imkânı sağlayarak sistem işlevselliğini artırdım."
+      "aliases": [
+        "ATLAS"
+      ],
+      "start": "2025-07",
+      "end": "2025-09",
+      "description": "TEKNOFEST İKA yarışması için rekabetçi bir takımda yazılım geliştirici olarak çalıştım. PyQt6 tabanlı kontrol ve izleme sistemi geliştirdim — çoklu kamera entegrasyonu ile. Firebase ile gerçek zamanlı veri senkronizasyonu ve WebRTC akışı uyguladım. Uzaktan motor kontrolü imkânı sağlayarak sistem işlevselliğini artırdım.",
+      "site": {
+        "company": "ATLAS Techworks",
+        "role": "Yazılım Ekibi",
+        "role_en": "Software Team Member",
+        "bullets": [
+          "TEKNOFEST İKA yarışması için rekabetçi bir takımda yazılım geliştirici olarak çalışma.",
+          "PyQt6 tabanlı kontrol ve izleme sistemi geliştirme — çoklu kamera entegrasyonu.",
+          "Firebase ile gerçek zamanlı veri senkronizasyonu ve WebRTC akışı implementasyonu.",
+          "Uzaktan motor kontrolü imkânı sağlayarak sistem işlevselliğini artırma."
+        ],
+        "bullets_en": [
+          "Worked as a software developer on a competitive team for the TEKNOFEST İKA competition.",
+          "Developed a PyQt6-based control and monitoring system with multi-camera integration.",
+          "Implemented real-time data synchronization via Firebase and WebRTC video streaming.",
+          "Enhanced system functionality by enabling remote motor control."
+        ],
+        "tags": [
+          "PyQt6",
+          "Firebase",
+          "WebRTC",
+          "Python"
+        ]
+      }
     },
     {
       "company": "Misya Havacılık ve Uzay Teknolojileri",
       "position": "Yazılım Takım Üyesi",
-      "aliases": ["Misya"],
-      "date": "Kasım 2024 – Temmuz 2025",
-      "description": "Yüksek irtifa roket takımında yazılım geliştirici olarak çalıştım. Yer istasyonu uygulaması ve aviyonik algoritma yazılımı geliştirdim. PyQt5 tabanlı gerçek zamanlı telemetri sistemi oluşturdum — 3D roket görselleştirme ve çoklu seri port iletişimi ile. GPS, IMU ve çevresel izleme için kapsamlı sensör verisi entegrasyonu yaptım."
+      "aliases": [
+        "Misya"
+      ],
+      "start": "2024-11",
+      "end": "2025-07",
+      "description": "Yüksek irtifa roket takımında yazılım geliştirici olarak çalıştım. Yer istasyonu uygulaması ve aviyonik algoritma yazılımı geliştirdim. PyQt5 tabanlı gerçek zamanlı telemetri sistemi oluşturdum — 3D roket görselleştirme ve çoklu seri port iletişimi ile. GPS, IMU ve çevresel izleme için kapsamlı sensör verisi entegrasyonu yaptım.",
+      "site": {
+        "company": "Misya Havacılık ve Uzay Teknolojileri",
+        "role": "Yazılım Ekibi",
+        "role_en": "Software Team Member",
+        "bullets": [
+          "Yüksek irtifa roket takımında yazılım geliştirici olarak çalışma.",
+          "Yer istasyonu uygulaması ve aviyonik algoritma yazılımı geliştirme.",
+          "PyQt5 tabanlı gerçek zamanlı telemetri sistemi — 3D roket görselleştirme ve çoklu seri port iletişimi.",
+          "GPS, IMU ve çevresel izleme için kapsamlı sensör verisi entegrasyonu."
+        ],
+        "bullets_en": [
+          "Worked as a software developer on a high-altitude rocket team.",
+          "Developed ground station software and avionics algorithm firmware.",
+          "Built a PyQt5-based real-time telemetry system with 3D rocket visualization and multi-serial port communication.",
+          "Integrated comprehensive sensor data for GPS, IMU, and environmental monitoring."
+        ],
+        "tags": [
+          "PyQt5",
+          "OpenGL",
+          "Python",
+          "Arduino"
+        ]
+      }
     }
   ],
-
   "education": [
     {
       "school": "Balıkesir Üniversitesi",
-      "aliases": ["BAUN", "üniversite", "university", "GANO", "GPA"],
+      "aliases": [
+        "BAUN",
+        "üniversite",
+        "university",
+        "GANO",
+        "GPA"
+      ],
       "degree": "Lisans",
       "field": "Bilgisayar Mühendisliği",
       "period": "2023 – Haziran 2027 (beklenen mezuniyet)",
-      "description": "Balıkesir Üniversitesi Bilgisayar Mühendisliği bölümünde öğrenciyim; GANO'm 3.32/4.00 ve beklenen mezuniyet tarihim Haziran 2027. İlgili dersler: Python Programlama, Veritabanı Yönetimi, Veri Yapıları ve Algoritmalar, Algoritma Analizi, Nesne Yönelimli Programlama. Yapay zeka, sistem programlama ve yazılım mühendisliği odaklı projeler geliştiriyorum."
+      "description": "Balıkesir Üniversitesi Bilgisayar Mühendisliği bölümünde öğrenciyim; GANO'm 3.32/4.00 ve beklenen mezuniyet tarihim Haziran 2027. İlgili dersler: Python Programlama, Veritabanı Yönetimi, Veri Yapıları ve Algoritmalar, Algoritma Analizi, Nesne Yönelimli Programlama. Yapay zeka, sistem programlama ve yazılım mühendisliği odaklı projeler geliştiriyorum.",
+      "site": {
+        "degree": "Bilgisayar Mühendisliği — Lisans · GANO 3.32 / 4.00",
+        "degree_en": "Computer Engineering — B.Sc. · GPA 3.32 / 4.00",
+        "date": "2023 — Haz 2027",
+        "date_en": "2023 — Jun 2027"
+      }
     },
     {
       "school": "Milli Teknoloji Akademisi",
-      "aliases": ["MTA", "Milli Teknoloji"],
+      "aliases": [
+        "MTA",
+        "Milli Teknoloji",
+        "Yapay Zeka Uzmanlık"
+      ],
       "degree": "Uzmanlık Eğitimi",
       "field": "Yapay Zeka",
-      "period": "2026 – Devam Ediyor",
-      "description": "Milli Teknoloji Akademisi bünyesinde Yapay Zeka Uzmanlık Eğitimi'ni sürdürüyorum."
+      "period": "2026 (Temmuz 2026'da tamamlandı)",
+      "description": "Milli Teknoloji Akademisi'nin Yapay Zeka Uzmanlık Programı'nı tamamladım: önce temel eğitim (Şubat 2026), ardından uzmanlık eğitimi (Temmuz 2026). Bitirme projem İHA telemetrisinde anomali tespiti ve kök neden analiziydi.",
+      "site": {
+        "degree": "Yapay Zeka Uzmanlık Programı",
+        "degree_en": "AI Specialization Program",
+        "date": "Şub 2026 — Tem 2026",
+        "date_en": "Feb 2026 — Jul 2026"
+      }
     }
   ],
-
   "certifications": [
-    "Yapay Zeka Uzmanlık Programı - Temel Eğitim Sertifikası",
-    "HCCDA-Cloud Native (Huawei)",
-    "HCCDA-AI (Huawei)",
-    "HCCDA-Tech Essentials (Huawei)",
-    "HCSD Campus Ambassador (Huawei)",
-    "Huawei Cloud AI Bootcamp",
-    "Akbank Deep Learning Bootcamp",
-    "BT Staj Katılım Belgesi (TNC Group)",
-    "Introduction to Generative AI (Google)",
-    "Balıkesir Teknokent Bootcamp + Gamejam",
-    "BaunTECH Start (Balıkesir Teknokent)",
-    "The AI Summit (Uludağ Üniversitesi)",
-    "Egekaf'25 PAGİT DOGE Gamejam (2.'lik)",
-    "Kariyer Pusulası Certificate",
-    "Teşekkür Belgesi (Balıkesir Üniversitesi)",
-    "Python Programming from Beginner to Advanced",
-    "Unity Android Hyper Casual Game Development",
-    "English Language Course (B1+)",
-    "OpenRocket"
+    {
+      "name": "Yapay Zeka Uzmanlık Programı — Temel Eğitim",
+      "name_en": "AI Specialization Program — Basic Training",
+      "issuer": "Milli Teknoloji Akademisi",
+      "image": "/images/Yapay Zeka Uzmanlık Programı - Temel Eğitim.webp"
+    },
+    {
+      "name": "Yapay Zeka Uzmanlık Programı — Uzmanlık Eğitimi",
+      "name_en": "AI Specialization Program — Specialization Training",
+      "issuer": "T.C. Sanayi ve Teknoloji Bakanlığı",
+      "note": "Temmuz 2026"
+    },
+    {
+      "name": "HCCDA-AI",
+      "issuer": "Huawei",
+      "image": "/images/HCCDA-AI.webp"
+    },
+    {
+      "name": "HCCDA-Cloud Native",
+      "issuer": "Huawei",
+      "note": "Kubernetes ve DevOps konularını kapsar",
+      "image": "/images/HCCDA-Cloud Native.webp"
+    },
+    {
+      "name": "HCCDA-Tech Essentials",
+      "issuer": "Huawei",
+      "image": "/images/HCCDA-Tech Essentials.webp"
+    },
+    {
+      "name": "Akbank Deep Learning Bootcamp",
+      "issuer": "Akbank",
+      "image": "/images/Akbank-Deep-Learning-Bootcamp.webp"
+    },
+    {
+      "name": "Huawei Cloud AI Bootcamp",
+      "issuer": "Huawei",
+      "image": "/images/Huawei Cloud AI Bootcamp.webp"
+    },
+    {
+      "name": "HCSD Campus Ambassador",
+      "issuer": "Huawei",
+      "image": "/images/Huawei Cloud HCSD-Campus Certification.webp"
+    },
+    {
+      "name": "BaunTECH Start.",
+      "issuer": "Balıkesir Teknokent",
+      "image": "/images/BaunTECH Start Katılım Belgesi.webp"
+    },
+    {
+      "name": "Python: Sıfırdan İleri Seviyeye",
+      "name_en": "Python: Zero to Advanced",
+      "issuer": "Udemy",
+      "image": "/images/Python Sıfırdan İleri Seviye Programlama.webp"
+    },
+    {
+      "name": "English — Intermediate (B1+)",
+      "issuer": "Dil Okulu",
+      "image": "/images/english-intermediate-b1.webp"
+    },
+    {
+      "name": "Teknokent Bootcamp+Gamejam",
+      "issuer": "Balıkesir Teknokent",
+      "image": "/images/Teknokent Bootcamp Gamejam.webp"
+    },
+    {
+      "name": "Egekaf'25 Gamejam — 2.'lik",
+      "name_en": "Egekaf'25 Gamejam — 2nd Place",
+      "issuer": "PAGİT DOGE",
+      "image": "/images/Teşekkür Belgesi.webp"
+    },
+    {
+      "name": "BT Staj Katılım Belgesi",
+      "issuer": "TNC Group",
+      "site": false
+    },
+    {
+      "name": "Introduction to Generative AI",
+      "issuer": "Google",
+      "site": false
+    },
+    {
+      "name": "The AI Summit",
+      "issuer": "Uludağ Üniversitesi",
+      "site": false
+    },
+    {
+      "name": "Kariyer Pusulası Katılım Belgesi",
+      "site": false
+    },
+    {
+      "name": "Teşekkür Belgesi",
+      "issuer": "Balıkesir Üniversitesi",
+      "site": false
+    },
+    {
+      "name": "Unity Android Hyper Casual Game Development",
+      "issuer": "Udemy",
+      "site": false
+    },
+    {
+      "name": "OpenRocket",
+      "issuer": "Udemy",
+      "site": false
+    }
   ],
-
   "languages": [
     "Türkçe — Ana dil",
     "İngilizce — Orta seviye (B1+)"
   ],
-
   "contact": {
     "email": "bugrayil351@gmail.com",
     "linkedin": "https://www.linkedin.com/in/bugra-yildirim",
     "github": "https://github.com/sbugrayy",
     "medium": "https://medium.com/@bugrayildirim",
     "youtube": "https://www.youtube.com/@subnine9937"
+  },
+  "site": {
+    "about": {
+      "title": "AI & Back-end Developer",
+      "bio": "Back-end mimarisi ile yapay zeka arasında köprüler kuran bir bilgisayar mühendisi adayı.",
+      "bio_en": "A computer engineering candidate bridging back-end architecture and applied AI.",
+      "longBio": "Balıkesir Üniversitesi Bilgisayar Mühendisliği öğrencisiyim. Cats Bilişim'deki stajımda kurumsal CRM'e entegre bir ASP.NET Core Web API ve Flutter uygulaması, Microsoft AI Innovators kapsamında ise KVKK uyumlu, %100 yerel çalışan bir RAG doküman asistanı geliştirdim. Yapay Zeka Uzmanlık Programı'nı tamamladım; HSD Türkiye'de Medium Komitesi Başkan Yardımcısı olarak gönüllü görev yapıyorum. Back-end mimarisi, RAG/LLM sistemleri ve bilgisayarlı görü alanlarında üretim odaklı çalışıyorum.",
+      "longBio_en": "I'm a Computer Engineering student at Balıkesir University. During my internship at Cats Software Development I built an ASP.NET Core Web API integrated with a corporate CRM and the Flutter app on top of it, and through Microsoft AI Innovators I built a KVKK-compliant, fully on-device RAG document assistant. I completed the national AI Specialization Program and volunteer as Medium Committee Vice Lead at HSD Türkiye. My focus is production-oriented work across back-end architecture, RAG/LLM systems, and computer vision.",
+      "location": "Balıkesir, Türkiye",
+      "years_of_experience": 4,
+      "techStack": [
+        "Python",
+        "ASP.NET Core",
+        "C#",
+        "TypeScript",
+        "React",
+        "Flutter",
+        "PostgreSQL",
+        "LangChain",
+        "FastAPI",
+        "Docker",
+        "Unity"
+      ]
+    },
+    "skills": [
+      {
+        "category": "AI & Cloud",
+        "color": "#06b6d4",
+        "items": [
+          {
+            "name": "Machine Learning",
+            "level": 5
+          },
+          {
+            "name": "NLP / LLM",
+            "level": 5
+          },
+          {
+            "name": "LangChain",
+            "level": 4
+          },
+          {
+            "name": "Semantic Kernel",
+            "level": 4
+          },
+          {
+            "name": "Huawei Cloud",
+            "level": 5
+          },
+          {
+            "name": "ChromaDB",
+            "level": 3
+          },
+          {
+            "name": "MCP / AI Agents",
+            "level": 4
+          }
+        ]
+      },
+      {
+        "category": "Back-end",
+        "color": "#3b82f6",
+        "items": [
+          {
+            "name": "ASP.NET Core",
+            "level": 4
+          },
+          {
+            "name": "EF Core",
+            "level": 4
+          },
+          {
+            "name": "FastAPI",
+            "level": 4
+          },
+          {
+            "name": "Node.js / Express",
+            "level": 3
+          },
+          {
+            "name": "SQL Server / MSSQL",
+            "level": 4
+          },
+          {
+            "name": "PostgreSQL",
+            "level": 3
+          },
+          {
+            "name": "REST API",
+            "level": 4
+          }
+        ]
+      },
+      {
+        "category": "Game Development",
+        "color": "#7c3aed",
+        "items": [
+          {
+            "name": "Unity (C#)",
+            "level": 4
+          },
+          {
+            "name": "2D/3D Design",
+            "level": 3
+          },
+          {
+            "name": "Pixel Art",
+            "level": 3
+          }
+        ]
+      },
+      {
+        "category": "Software",
+        "color": "#ec4899",
+        "items": [
+          {
+            "name": "Python",
+            "level": 5
+          },
+          {
+            "name": "C#",
+            "level": 4
+          },
+          {
+            "name": "Flutter",
+            "level": 4
+          },
+          {
+            "name": "PyQt5/6",
+            "level": 4
+          },
+          {
+            "name": "Firebase",
+            "level": 4
+          },
+          {
+            "name": "WebRTC",
+            "level": 4
+          }
+        ]
+      },
+      {
+        "category": "Web",
+        "color": "#f59e0b",
+        "items": [
+          {
+            "name": "React",
+            "level": 4
+          },
+          {
+            "name": "JavaScript",
+            "level": 4
+          },
+          {
+            "name": "TypeScript",
+            "level": 3
+          },
+          {
+            "name": "HTML/CSS",
+            "level": 5
+          },
+          {
+            "name": "Vite",
+            "level": 4
+          },
+          {
+            "name": "Framer Motion",
+            "level": 3
+          }
+        ]
+      },
+      {
+        "category": "Araçlar & DevOps",
+        "category_en": "Tools & DevOps",
+        "color": "#10b981",
+        "items": [
+          {
+            "name": "Git & GitHub",
+            "level": 5
+          },
+          {
+            "name": "BitBucket",
+            "level": 3
+          },
+          {
+            "name": "Docker",
+            "level": 3
+          },
+          {
+            "name": "GitHub Actions",
+            "level": 3
+          },
+          {
+            "name": "n8n",
+            "level": 3
+          },
+          {
+            "name": "Jira",
+            "level": 3
+          },
+          {
+            "name": "Notion",
+            "level": 4
+          }
+        ]
+      },
+      {
+        "category": "Liderlik",
+        "category_en": "Leadership",
+        "color": "#a855f7",
+        "items": [
+          {
+            "name": "Topluluk Yönetimi",
+            "name_en": "Community Management",
+            "level": 5
+          },
+          {
+            "name": "Proje Yönetimi",
+            "name_en": "Project Management",
+            "level": 4
+          },
+          {
+            "name": "Mentorluk",
+            "name_en": "Mentoring",
+            "level": 4
+          },
+          {
+            "name": "Etkinlik Org.",
+            "name_en": "Event Org.",
+            "level": 4
+          }
+        ]
+      }
+    ]
   }
 }

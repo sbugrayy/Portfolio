@@ -3,6 +3,8 @@ WORKDIR /app
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY frontend/ .
+# Site içeriğinin tek kaynağı; build-content.mjs bunu ../backend/data altında arar
+COPY backend/data/knowledge.json /backend/data/knowledge.json
 # API aynı adresin altında: nginx /api isteklerini klon servisine iletir
 ENV VITE_API_URL=/api
 RUN npm run build
