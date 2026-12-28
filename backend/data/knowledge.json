@@ -1,6 +1,6 @@
 {
   "name": "Buğra Yıldırım",
-  "about": "Ben Buğra Yıldırım, Balıkesir Üniversitesi Bilgisayar Mühendisliği öğrencisiyim (2023 – Haziran 2027, GANO 3.32/4.00). Cats Bilişim'deki yazılım mühendisliği stajımda (Temmuz–Eylül 2026) kurumsal CRM'e entegre bir ASP.NET Core Web API ve onu kullanan Flutter mobil uygulamasını geliştirdim. Haziran–Temmuz 2026'da Microsoft AI Innovators Staj Programı kapsamında .NET 10 ve Microsoft Foundry Local ile KVKK'ya uygun, %100 cihaz üzerinde çalışan agentic bir RAG doküman zekâsı platformu geliştirdim ve SSE akışıyla ilk çıktı süresini 8 saniyeye indirdim. Son projem BAÜ Staj, üniversitemin staj sürecini yürüten ve staj.bugrayildirim.tr adresinde yayında olan bir uygulama. Şu an aktif görevim gönüllü olarak yürüttüğüm HSD Türkiye Medium Komitesi Başkan Yardımcılığı; HSD Balıkesir Kampüs Elçiliğini Eylül 2026'da tamamladım. Milli Teknoloji Akademisi Yapay Zeka Uzmanlık Programı'nı da Temmuz 2026'da bitirdim. Back-end mimarisi, RAG/LLM sistemleri, yapay zekâ ajanları ve bilgisayarlı görü alanlarında üretim odaklı projeler geliştiriyorum.",
+  "about": "Ben Buğra Yıldırım, Balıkesir Üniversitesi Bilgisayar Mühendisliği öğrencisiyim (2023 – Haziran 2027, GANO 3.32/4.00). Cats Bilişim'deki yazılım mühendisliği stajımda (Temmuz–Eylül 2026) kurumsal CRM'e entegre bir ASP.NET Core Web API ve onu kullanan Flutter mobil uygulamasını geliştirdim. Haziran–Temmuz 2026'da Microsoft AI Innovators Staj Programı kapsamında .NET 10 ve Microsoft Foundry Local ile KVKK'ya uygun, %100 cihaz üzerinde çalışan agentic bir RAG doküman zekâsı platformu geliştirdim ve SSE akışıyla ilk çıktı süresini 8 saniyeye indirdim. Son projem BAÜ Staj, üniversitemin staj sürecini yürüten ve staj.bugrayildirim.tr adresinde yayında olan bir uygulama. HSD Türkiye'deki gönüllü görevlerimi de tamamladım: Balıkesir Kampüs Elçiliği Eylül 2026'da, Medium Komitesi Başkan Yardımcılığı Kasım 2026'da bitti. Şu an süren bir iş ya da görevim yok; üniversite eğitimime ve kendi projelerime devam ediyorum. Milli Teknoloji Akademisi Yapay Zeka Uzmanlık Programı'nı da Temmuz 2026'da bitirdim. Back-end mimarisi, RAG/LLM sistemleri, yapay zekâ ajanları ve bilgisayarlı görü alanlarında üretim odaklı projeler geliştiriyorum.",
   "skills": {
     "yapay_zeka_ML": [
       "Python",
@@ -470,7 +470,6 @@
         "Digital Clone"
       ],
       "github": "https://github.com/sbugrayy/Portfolio",
-      "url": "https://bugrayildirim.tr/",
       "site": {
         "short": "Konuşan Portfolyo",
         "short_en": "Conversational Portfolio",
@@ -1181,115 +1180,56 @@
     },
     {
       "company": "HUAWEI Student Developers (HSD) Türkiye",
-      "position": "Medium Komitesi Başkan Yardımcısı (gönüllü)",
+      "position": "Kampüs Elçisi (Balıkesir) ve Medium Komitesi Başkan Yardımcısı",
       "aliases": [
         "Huawei",
+        "HSD",
+        "HSD Türkiye",
+        "HSD Balıkesir",
         "Medium Komitesi",
-        "HSD Türkiye"
-      ],
-      "start": "2026-01",
-      "description": "Huawei Türkiye Medium platformunun stratejik ve operasyonel yönetimine katkı sağlıyorum. HSD gönüllü üniversite öğrencilerinin yazdığı içerikler için editöryal iş akışını koordine ediyorum. Öğrenci yazarlara mentörlük yaparak teknik yazım ve analitik becerilerini geliştiriyorum. Yüksek kaliteli içerik standartlarını korumak için editöryal takvim yönetimi yapıyorum.",
-      "site": {
-        "company": "HUAWEI Student Developers",
-        "role": "Medium Komitesi Başkan Yardımcısı",
-        "role_en": "Medium Committee Vice Lead",
-        "bullets": [
-          "Huawei Türkiye'nin Medium platformunun stratejik ve operasyonel yönetimine katkıda bulunma.",
-          "HSD gönüllü üniversite öğrencilerinin yazdığı içerikler için editöryal iş akışını koordine etme.",
-          "Öğrenci yazarlara mentorluk yaparak teknik yazım ve analitik becerilerini geliştirme.",
-          "Yüksek kaliteli içerik standartlarını korumak için editöryal takvim yönetimi."
-        ],
-        "bullets_en": [
-          "Contributing to the strategic and operational management of Huawei Turkey's Medium platform.",
-          "Coordinating the editorial workflow for content written by HSD volunteer university students.",
-          "Mentoring student writers to develop their technical writing and analytical skills.",
-          "Managing the editorial calendar to maintain high-quality content standards."
-        ],
-        "tags": [
-          "Editörlük",
-          "İçerik",
-          "Mentorluk"
-        ],
-        "tags_en": [
-          "Editing",
-          "Content",
-          "Mentoring"
-        ]
-      }
-    },
-    {
-      "company": "HUAWEI Student Developers (HSD) Türkiye",
-      "position": "Kampüs Elçisi — Balıkesir",
-      "aliases": [
-        "Huawei",
         "Kampüs Elçisi",
-        "Campus Ambassador",
-        "HSD Balıkesir"
+        "Campus Ambassador"
       ],
       "start": "2025-09",
-      "end": "2026-09",
-      "description": "Huawei ekosisteminde edindiğim sertifikalar: HCCDA-Cloud Native, HCCDA-AI, HCCDA-Tech Essentials, HCSD Campus Ambassador ve Huawei Cloud AI Bootcamp. Balıkesir Üniversitesi'nde HSD Balıkesir topluluğunu kurdum ve Eylül 2025 – Eylül 2026 arasında yönettim; görevimi tamamladım. 30+ kişilik bir çekirdek takım kurarak 4 komite halinde yapılandırdım. Unides projesi olan Kariyer Pusulası Zirvesi'ni 200'den fazla katılımcıyla organize ettim. Dönem boyunca 6 organizasyon, 34 Medium yazısı ve 5 YouTube yayını çıkardık. BAUNTECH Start ve Yazan Zeka programlarında üç yapay zeka takımına mentörlük yaparak yazılım geliştirme süreçlerini yönettim. AppJam'25 yarışmasında mobil uygulama geliştirerek 48 saatlik hackathonda takım olarak 2.'lik, GNG Jam'de Unity tabanlı oyun geliştirerek 48 saatlik game jam'de takım olarak 3.'lük elde ettim. Öğrencileri HCCDA ve Huawei Bootcamp gibi global sertifika programlarına yönlendirdim.",
+      "end": "2026-11",
+      "description": "Gönüllü olarak iki görev yürüttüm, ikisi de bitti. Kampüs Elçisi (Eylül 2025 – Eylül 2026): Huawei ekosisteminde edindiğim sertifikalar: HCCDA-Cloud Native, HCCDA-AI, HCCDA-Tech Essentials, HCSD Campus Ambassador ve Huawei Cloud AI Bootcamp. Balıkesir Üniversitesi'nde HSD Balıkesir topluluğunu kurdum ve yönettim. 30+ kişilik bir çekirdek takım kurarak 4 komite halinde yapılandırdım. Unides projesi olan Kariyer Pusulası Zirvesi'ni 200'den fazla katılımcıyla organize ettim. Dönem boyunca 6 organizasyon, 34 Medium yazısı ve 5 YouTube yayını çıkardık. BAUNTECH Start ve Yazan Zeka programlarında üç yapay zeka takımına mentörlük yaparak yazılım geliştirme süreçlerini yönettim. AppJam'25 yarışmasında mobil uygulama geliştirerek 48 saatlik hackathonda takım olarak 2.'lik, GNG Jam'de Unity tabanlı oyun geliştirerek 48 saatlik game jam'de takım olarak 3.'lük elde ettim. Öğrencileri HCCDA ve Huawei Bootcamp gibi global sertifika programlarına yönlendirdim. Medium Komitesi Başkan Yardımcısı (Ocak 2026 – Kasım 2026): Huawei Türkiye Medium platformunun stratejik ve operasyonel yönetimine katkı sağladım. HSD gönüllüsü üniversite öğrencilerinin yazdığı içerikler için editöryal iş akışını ve takvimi koordine ettim, öğrenci yazarlara teknik yazım konusunda mentörlük yaptım.",
       "site": {
         "company": "HUAWEI Student Developers",
-        "role": "Kampüs Elçisi",
-        "role_en": "Campus Ambassador",
+        "role": "Kampüs Elçisi & Medium Komitesi Başkan Yardımcısı",
+        "role_en": "Campus Ambassador & Medium Committee Vice Lead",
         "bullets": [
-          "HSD Balıkesir'i kurarak 30+ kişilik çekirdek takımı 4 komite halinde yapılandırma.",
+          "Kampüs Elçisi olarak (Eyl 2025 — Eyl 2026) HSD Balıkesir'i kurma, 30+ kişilik çekirdek takımı 4 komite halinde yapılandırma.",
           "Unides destekli Kariyer Pusulası Zirvesi'ni 200+ katılımcıyla organize etme; dönem boyunca 6 organizasyon, 34 Medium yazısı ve 5 YouTube yayını.",
           "BAUNTECH Start ve Yazan Zeka programlarında 3 yapay zeka takımına mentörlük.",
           "AppJam'25 yarışmasında mobil uygulama geliştirme, 48 saatlik hackathonda takım olarak 2.'lik.",
           "GNG Jam'de Unity tabanlı oyun geliştirme, 48 saatlik game jam'de takım olarak 3.'lük.",
-          "HCCDA ve Huawei Bootcamp gibi global sertifika programlarına yönlendirme."
+          "HCCDA ve Huawei Bootcamp gibi global sertifika programlarına yönlendirme.",
+          "Medium Komitesi Başkan Yardımcısı olarak (Oca — Kas 2026) Huawei Türkiye'nin Medium platformunun yönetimine katkıda bulunma; editöryal iş akışını ve takvimi koordine etme.",
+          "Öğrenci yazarlara teknik yazım konusunda mentorluk yapma."
         ],
         "bullets_en": [
-          "Founded HSD Balıkesir and structured a 30+ member core team across 4 committees.",
+          "As Campus Ambassador (Sep 2025 — Sep 2026), founded HSD Balıkesir and structured a 30+ member core team across 4 committees.",
           "Organized the Unides-backed Kariyer Pusulası Summit with 200+ attendees; 6 events, 34 Medium articles and 5 YouTube broadcasts over the term.",
           "Mentored 3 AI teams in the BAUNTECH Start and Yazan Zeka programs.",
           "Developed a mobile app at AppJam'25, placing 2nd in a 48-hour hackathon.",
           "Developed a Unity-based game at GNG Jam, placing 3rd in a 48-hour game jam.",
-          "Directed members toward global certification programs like HCCDA and Huawei Bootcamp."
+          "Directed members toward global certification programs like HCCDA and Huawei Bootcamp.",
+          "As Medium Committee Vice Lead (Jan — Nov 2026), helped run Huawei Türkiye's Medium platform and coordinated its editorial workflow and calendar.",
+          "Mentored student writers in technical writing."
         ],
         "tags": [
-          "Unity",
-          "C#",
           "Liderlik",
+          "Topluluk",
+          "Mentorluk",
+          "Editörlük",
           "Hackathon"
         ],
         "tags_en": [
-          "Unity",
-          "C#",
           "Leadership",
+          "Community",
+          "Mentoring",
+          "Editing",
           "Hackathon"
-        ]
-      }
-    },
-    {
-      "company": "TNC Group Şirketleri",
-      "position": "IT Stajyer",
-      "aliases": [
-        "TNC"
-      ],
-      "start": "2025-08",
-      "end": "2025-09",
-      "description": "Bilgi Teknolojileri departmanında uygulamalı IT becerileri üzerine staj yaptım. Python, Excel, Photoshop ve AutoCAD eğitimlerini başarıyla tamamladım. Eğitim sonucu 4 IT projesi geliştirerek güçlü tasarım becerilerimi sergiledim.",
-      "site": {
-        "company": "TNC Group",
-        "role": "IT Stajyeri",
-        "role_en": "IT Intern",
-        "bullets": [
-          "Bilgi Teknolojileri departmanında uygulamalı IT becerileri üzerine staj.",
-          "Python, Excel, Photoshop ve AutoCAD eğitimlerini başarıyla tamamlama.",
-          "Eğitim sonucu 4 IT projesi geliştirerek güçlü tasarım becerilerini sergileme."
-        ],
-        "bullets_en": [
-          "Completed an internship focused on hands-on IT skills in the Information Technology department.",
-          "Successfully completed training in Python, Excel, Photoshop, and AutoCAD.",
-          "Developed 4 IT projects demonstrating strong design skills."
-        ],
-        "tags": [
-          "Python",
-          "IT",
-          "AutoCAD"
         ]
       }
     },
@@ -1390,28 +1330,29 @@
       ],
       "degree": "Uzmanlık Eğitimi",
       "field": "Yapay Zeka",
-      "period": "2026 (Temmuz 2026'da tamamlandı)",
+      "period": "Ocak 2026 – Temmuz 2026 (tamamlandı)",
       "description": "Milli Teknoloji Akademisi'nin Yapay Zeka Uzmanlık Programı'nı tamamladım: önce temel eğitim (Şubat 2026), ardından uzmanlık eğitimi (Temmuz 2026). Bitirme projem İHA telemetrisinde anomali tespiti ve kök neden analiziydi.",
       "site": {
         "degree": "Yapay Zeka Uzmanlık Programı",
         "degree_en": "AI Specialization Program",
-        "date": "Şub 2026 — Tem 2026",
-        "date_en": "Feb 2026 — Jul 2026"
+        "date": "Oca 2026 — Tem 2026",
+        "date_en": "Jan 2026 — Jul 2026"
       }
     }
   ],
   "certifications": [
     {
+      "name": "Yapay Zeka Uzmanlık Programı — Uzmanlık Eğitimi",
+      "name_en": "AI Specialization Program — Specialization Training",
+      "issuer": "T.C. Sanayi ve Teknoloji Bakanlığı",
+      "note": "Temmuz 2026",
+      "image": "/images/Yapay Zeka Uzmanlık Programı - Uzmanlık Eğitimi.webp"
+    },
+    {
       "name": "Yapay Zeka Uzmanlık Programı — Temel Eğitim",
       "name_en": "AI Specialization Program — Basic Training",
       "issuer": "Milli Teknoloji Akademisi",
       "image": "/images/Yapay Zeka Uzmanlık Programı - Temel Eğitim.webp"
-    },
-    {
-      "name": "Yapay Zeka Uzmanlık Programı — Uzmanlık Eğitimi",
-      "name_en": "AI Specialization Program — Specialization Training",
-      "issuer": "T.C. Sanayi ve Teknoloji Bakanlığı",
-      "note": "Temmuz 2026"
     },
     {
       "name": "HCCDA-AI",
@@ -1522,8 +1463,8 @@
       "title": "AI & Back-end Developer",
       "bio": "Back-end mimarisi ile yapay zeka arasında köprüler kuran bir bilgisayar mühendisi adayı.",
       "bio_en": "A computer engineering candidate bridging back-end architecture and applied AI.",
-      "longBio": "Balıkesir Üniversitesi Bilgisayar Mühendisliği öğrencisiyim. Cats Bilişim'deki stajımda kurumsal CRM'e entegre bir ASP.NET Core Web API ve Flutter uygulaması, Microsoft AI Innovators kapsamında ise KVKK uyumlu, %100 yerel çalışan bir RAG doküman asistanı geliştirdim. Yapay Zeka Uzmanlık Programı'nı tamamladım; HSD Türkiye'de Medium Komitesi Başkan Yardımcısı olarak gönüllü görev yapıyorum. Back-end mimarisi, RAG/LLM sistemleri ve bilgisayarlı görü alanlarında üretim odaklı çalışıyorum.",
-      "longBio_en": "I'm a Computer Engineering student at Balıkesir University. During my internship at Cats Software Development I built an ASP.NET Core Web API integrated with a corporate CRM and the Flutter app on top of it, and through Microsoft AI Innovators I built a KVKK-compliant, fully on-device RAG document assistant. I completed the national AI Specialization Program and volunteer as Medium Committee Vice Lead at HSD Türkiye. My focus is production-oriented work across back-end architecture, RAG/LLM systems, and computer vision.",
+      "longBio": "Balıkesir Üniversitesi Bilgisayar Mühendisliği öğrencisiyim. Cats Bilişim'deki stajımda kurumsal CRM'e entegre bir ASP.NET Core Web API ve Flutter uygulaması, Microsoft AI Innovators kapsamında ise KVKK uyumlu, %100 yerel çalışan bir RAG doküman asistanı geliştirdim. Yapay Zeka Uzmanlık Programı'nı tamamladım; HSD Türkiye'de Kampüs Elçiliği ve Medium Komitesi Başkan Yardımcılığı yaptım. Back-end mimarisi, RAG/LLM sistemleri ve bilgisayarlı görü alanlarında üretim odaklı çalışıyorum.",
+      "longBio_en": "I'm a Computer Engineering student at Balıkesir University. During my internship at Cats Software Development I built an ASP.NET Core Web API integrated with a corporate CRM and the Flutter app on top of it, and through Microsoft AI Innovators I built a KVKK-compliant, fully on-device RAG document assistant. I completed the national AI Specialization Program and served as Campus Ambassador and Medium Committee Vice Lead at HSD Türkiye. My focus is production-oriented work across back-end architecture, RAG/LLM systems, and computer vision.",
       "location": "Balıkesir, Türkiye",
       "years_of_experience": 4,
       "techStack": [

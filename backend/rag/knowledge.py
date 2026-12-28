@@ -257,6 +257,8 @@ def build_profile_digest(kb: dict) -> str:
     fmt = lambda e: f"{e['company']} — {e['position']} ({e.get('date', '')})"
     if current:
         lines.append("Şu anki rollerim: " + "; ".join(fmt(e) for e in current))
+    elif past:
+        lines.append("Şu anki rollerim: süren bir iş ya da görevim yok")
     if past:
         lines.append("Tamamladığım, artık sürmeyen deneyimlerim: " + "; ".join(fmt(e) for e in past))
 

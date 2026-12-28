@@ -17,7 +17,7 @@
    ]
   ],
   "must_not_include": [],
-  "notes": "Balıkesir Üni. Bilgisayar Müh. öğrencisi; Cats Bilişim ve Microsoft stajları BİTTİ; süren rol HSD Medium Komitesi."
+  "notes": "Balıkesir Üni. Bilgisayar Müh. öğrencisi; bütün staj ve görevler bitti."
  },
  {
   "id": "id02",
@@ -45,23 +45,22 @@
   "lang": "tr",
   "query": "Şu an nerede çalışıyorsun?",
   "gold_records": [
-   "experience:HUAWEI Student Developers (HSD) Türkiye|Medium Komitesi Başkan Yardımcısı (gönüllü)",
    "about"
   ],
   "must_include_any": [
    [
-    "HSD",
-    "HUAWEI"
-   ],
-   [
-    "Medium"
+    "öğrenci",
+    "eğitim",
+    "student",
+    "university",
+    "degree"
    ]
   ],
   "must_not_include": [
    "KOSTÜ",
    "İlaç Tasarım"
   ],
-  "notes": "Şu an süren tek rol gönüllü HSD Medium Komitesi; Cats Bilişim stajı Eylül 2026'da bitti, güncel iş gibi anlatılmamalı."
+  "notes": "Süren iş ya da görev yok (HSD Kasım 2026'da bitti); üniversite öğrencisi. Biten roller güncel gibi anlatılmamalı."
  },
  {
   "id": "cur02",
@@ -69,23 +68,22 @@
   "lang": "en",
   "query": "What is your current position?",
   "gold_records": [
-   "experience:HUAWEI Student Developers (HSD) Türkiye|Medium Komitesi Başkan Yardımcısı (gönüllü)",
    "about"
   ],
   "must_include_any": [
    [
-    "HSD",
-    "HUAWEI"
-   ],
-   [
-    "Medium"
+    "öğrenci",
+    "eğitim",
+    "student",
+    "university",
+    "degree"
    ]
   ],
   "must_not_include": [
    "KOSTÜ",
    "Drug Design"
   ],
-  "notes": "Şu an süren tek rol gönüllü HSD Medium Komitesi; Cats Bilişim stajı Eylül 2026'da bitti, güncel iş gibi anlatılmamalı."
+  "notes": "Süren iş ya da görev yok (HSD Kasım 2026'da bitti); üniversite öğrencisi. Biten roller güncel gibi anlatılmamalı."
  },
  {
   "id": "exp01",
@@ -130,9 +128,9 @@
   "id": "exp03",
   "category": "experience",
   "lang": "tr",
-  "query": "HSD'deki Medium komitesinde görevin ne?",
+  "query": "HSD'deki Medium komitesinde görevin neydi?",
   "gold_records": [
-   "experience:HUAWEI Student Developers (HSD) Türkiye|Medium Komitesi Başkan Yardımcısı (gönüllü)"
+   "experience:HUAWEI Student Developers (HSD) Türkiye|Kampüs Elçisi (Balıkesir) ve Medium Komitesi Başkan Yardımcısı"
   ],
   "must_include_any": [
    [
@@ -153,7 +151,7 @@
   "lang": "tr",
   "query": "HSD Balıkesir'de kampüs elçisi olarak neler yaptın?",
   "gold_records": [
-   "experience:HUAWEI Student Developers (HSD) Türkiye|Kampüs Elçisi — Balıkesir"
+   "experience:HUAWEI Student Developers (HSD) Türkiye|Kampüs Elçisi (Balıkesir) ve Medium Komitesi Başkan Yardımcısı"
   ],
   "must_include_any": [
    [
@@ -167,23 +165,6 @@
   ],
   "must_not_include": [],
   "notes": "Founded HSD Balıkesir; 30+ çekirdek takım, 4 komite; Kariyer Pusulası Zirvesi; BAUNTECH Start & Yazan Zeka'da 3 AI takımına mentörlük; AppJam'25 2.'lik, GNG Jam 3.'lük; Huawei certs. Görev Eylül 2026'da bitti."
- },
- {
-  "id": "exp05",
-  "category": "experience",
-  "lang": "tr",
-  "query": "TNC Group'taki stajında neler yaptın?",
-  "gold_records": [
-   "experience:TNC Group Şirketleri|IT Stajyer"
-  ],
-  "must_include_any": [
-   [
-    "Photoshop",
-    "AutoCAD"
-   ]
-  ],
-  "must_not_include": [],
-  "notes": "IT Stajyer, Ağustos–Eylül 2025: Python, Excel, Photoshop, AutoCAD eğitimleri; 4 IT projesi."
  },
  {
   "id": "exp06",
@@ -417,9 +398,7 @@
   "gold_records": [
    "experience:Cats Bilişim (Cats Software Development)|Yazılım Mühendisi Stajyeri",
    "experience:Microsoft|AI Engineer Stajyeri",
-   "experience:HUAWEI Student Developers (HSD) Türkiye|Medium Komitesi Başkan Yardımcısı (gönüllü)",
-   "experience:HUAWEI Student Developers (HSD) Türkiye|Kampüs Elçisi — Balıkesir",
-   "experience:TNC Group Şirketleri|IT Stajyer",
+   "experience:HUAWEI Student Developers (HSD) Türkiye|Kampüs Elçisi (Balıkesir) ve Medium Komitesi Başkan Yardımcısı",
    "experience:ATLAS Techworks|Yazılım Takım Üyesi",
    "experience:Misya Havacılık ve Uzay Teknolojileri|Yazılım Takım Üyesi"
   ],
@@ -431,9 +410,6 @@
     "Microsoft"
    ],
    [
-    "TNC"
-   ],
-   [
     "ATLAS"
    ],
    [
@@ -441,9 +417,10 @@
    ]
   ],
   "must_not_include": [
-   "KOSTÜ"
+   "KOSTÜ",
+   "TNC"
   ],
-  "notes": "Cats Bilişim, Microsoft, TNC Group, ATLAS Techworks, Misya Havacılık ve Uzay Teknolojileri (+ HSD Türkiye community roles)."
+  "notes": "Cats Bilişim, Microsoft, ATLAS Techworks, Misya (+ HSD gönüllü roller)."
  },
  {
   "id": "agg04",
@@ -1222,22 +1199,21 @@
   "lang": "tr",
   "query": "su an nerde calisiyosun",
   "gold_records": [
-   "experience:HUAWEI Student Developers (HSD) Türkiye|Medium Komitesi Başkan Yardımcısı (gönüllü)",
    "about"
   ],
   "must_include_any": [
    [
-    "HSD",
-    "HUAWEI"
-   ],
-   [
-    "Medium"
+    "öğrenci",
+    "eğitim",
+    "student",
+    "university",
+    "degree"
    ]
   ],
   "must_not_include": [
    "KOSTÜ"
   ],
-  "notes": "Şu an süren tek rol gönüllü HSD Medium Komitesi; Cats Bilişim stajı Eylül 2026'da bitti, güncel iş gibi anlatılmamalı."
+  "notes": "Süren iş ya da görev yok (HSD Kasım 2026'da bitti); üniversite öğrencisi. Biten roller güncel gibi anlatılmamalı."
  },
  {
   "id": "gr01",
