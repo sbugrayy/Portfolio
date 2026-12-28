@@ -226,14 +226,17 @@ _KNOWN_LANGUAGES = ["Python", "C#", "C++", "Java", "JavaScript", "TypeScript", "
 
 
 def _programming_languages(kb: dict) -> list[str]:
-    """Beceri ve proje teknolojilerinde geçen programlama dilleri ("Arduino (C++)" → C++)."""
+    """Beceri ve proje teknolojilerinde geçen programlama dilleri ("Arduino (C++)" → C++),
+    kullanıldığı ilk projelerle: model dili yanlış projeye bağlamasın."""
     terms = [t for items in (kb.get("skills") or {}).values() for t in items]
     terms += [t for p in kb.get("projects", []) for t in p.get("stack", [])]
     found = []
     for lang in _KNOWN_LANGUAGES:
         pattern = re.compile(r"(?<![\w+#])" + re.escape(lang) + r"(?![\w+#])")
         if any(pattern.search(t) for t in terms) and lang not in found:
-            found.append(lang)
+            used = [p["name"] for p in kb.get("projects", [])
+                    if any(pattern.search(t) for t in p.get("stack", []))][:3]
+            found.append(f"{lang} ({', '.join(used)})" if used else lang)
     return found
 
 def build_profile_digest(kb: dict) -> str:

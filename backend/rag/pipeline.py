@@ -241,6 +241,7 @@ class PreparedTurn:
     snapshot: KnowledgeSnapshot
     hits: list[Hit] = field(default_factory=list)
     aggregate: bool = False
+    unknown_tech: bool = False        # soruda kullanım kaydım olmayan bir teknoloji geçiyor
 
     @property
     def record_keys(self) -> list[str]:
@@ -328,6 +329,7 @@ class ChatPipeline:
                 add(snap.by_key.get("about"), "varsayılan")
 
         notes = [] if smalltalk else unknown_techs(q_fold, snap.tech_usage, snap.docs)
+        unknown_tech = bool(notes)
         if "languages" in intents and not _SPOKEN_WORDS.search(q_fold):
             notes.append("Soru konuşulan dilleri de programlama dillerini de kastediyor olabilir: "
                          "ikisini de kısaca söyle.")
@@ -335,7 +337,7 @@ class ChatPipeline:
         messages = self._build_messages(query, history, language, smalltalk, aggregate, techs,
                                         records, snap, today or date.today(), notes)
         return PreparedTurn(query, language, smalltalk, followup, retrieval_query, pinned,
-                            techs, records, messages, snap, hits, aggregate)
+                            techs, records, messages, snap, hits, aggregate, unknown_tech)
 
     @staticmethod
     def _intent_records(key: str, snap: KnowledgeSnapshot) -> list[str]:
@@ -392,6 +394,11 @@ class ChatPipeline:
                           + "\n</teknoloji_kullanımı>")
         if notes:
             blocks.append("<notlar>\n" + "\n".join(notes) + "\n</notlar>")
+        if aggregate and re.search(r"proje|project", fold(query)):
+            # Uzun listede model öğe atlayabiliyor; adların tamamı sona yakın bir kez daha verilir
+            names = [d.metadata["title"] for d in snap.docs if d.metadata["source_type"] == "project"]
+            blocks.append(f"Projelerimin adları ({len(names)}), tümü sorulduysa hiçbirini atlama: "
+                          + "; ".join(names))
         if aggregate:
             blocks.append("(Toplu bir soru: cevabı <profil>'deki ilgili listenin tamamından kur; "
                           "toplam sayıyı ve her öğeyi kısa bir somut detayla ver.)")
@@ -453,6 +460,8 @@ class ChatPipeline:
     def sources_for(self, answer: str, prepared: PreparedTurn) -> list[dict]:
         """Kaynak kartları: cevapta adı geçen (veya soruda açıkça sorulan) projeler."""
         snap = prepared.snapshot
+        if prepared.unknown_tech and not (prepared.pinned or prepared.techs):
+            return []        # "kullanmadım" cevabına proje kartı eklenmez
         keys = [e.record_key for e in match_entities(fold(answer), snap.entities)
                 if e.kind == "project"]
         for ent in prepared.pinned:

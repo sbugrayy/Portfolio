@@ -163,7 +163,7 @@
         "internship system",
         "internship app"
       ],
-      "short_description": "Balıkesir Üniversitesi Bilgisayar Mühendisliği zorunlu staj sürecini baştan sona yürüten, yapay zekâ destekli web uygulaması.",
+      "short_description": "Balıkesir Üniversitesi Bilgisayar Mühendisliği zorunlu staj sürecini yürüten web uygulaması; yapay zekâ ön kontrol eder, son kararı komisyon verir.",
       "long_description": "İnternet Programlama dersi projesi olarak geliştirdiğim staj yönetim sistemi. Öğrenci başvurusunu yapar; yapay zekâ başvuruyu 24'ten fazla maddede ön kontrolden geçirir ve hata bulursa gerekçesiyle geri çevirir. Yapay zekâ hiçbir başvuruyu kabul etmez, son karar her zaman staj komisyonundadır. Akademik takvim ve resmi tatillerle iş günü hesabı, staj defterini okuyup özetleyen inceleme, sicil fişi arşivi, mevzuat sorularını yanıtlayan RAG asistanı, Telegram bildirimleri, Google Sheets aktarımı ve staj bürosuna toplu e-posta (mail) gönderimi var. TypeScript monorepo: Fastify 5 API, React 19 arayüz, PostgreSQL 16 + pgvector ve Evren LLM API. Docker ve Caddy ile Oracle Cloud'daki ARM sunucumda yayında; ana dala giren her değişiklik testlerden geçince GitHub Actions ile otomatik dağıtılıyor.",
       "stack": [
         "TypeScript",
