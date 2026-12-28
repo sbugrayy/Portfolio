@@ -399,6 +399,9 @@ class ChatPipeline:
             names = [d.metadata["title"] for d in snap.docs if d.metadata["source_type"] == "project"]
             blocks.append(f"Projelerimin adları ({len(names)}), tümü sorulduysa hiçbirini atlama: "
                           + "; ".join(names))
+        if aggregate and re.search(r"sirket|compan|deneyim|experience|calistin|worked|\brol", fold(query)):
+            roles = [d.metadata["title"] for d in snap.docs if d.metadata["source_type"] == "experience"]
+            blocks.append(f"Çalıştığım yerler ve rollerim ({len(roles)}), hiçbirini atlama: " + "; ".join(roles))
         if aggregate:
             blocks.append("(Toplu bir soru: cevabı <profil>'deki ilgili listenin tamamından kur; "
                           "toplam sayıyı ve her öğeyi kısa bir somut detayla ver.)")

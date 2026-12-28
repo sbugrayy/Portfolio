@@ -1193,7 +1193,7 @@
       ],
       "start": "2025-09",
       "end": "2026-11",
-      "description": "Gönüllü olarak iki görev yürüttüm, ikisi de bitti. Kampüs Elçisi (Eylül 2025 – Eylül 2026): Huawei ekosisteminde edindiğim sertifikalar: HCCDA-Cloud Native, HCCDA-AI, HCCDA-Tech Essentials, HCSD Campus Ambassador ve Huawei Cloud AI Bootcamp. Balıkesir Üniversitesi'nde HSD Balıkesir topluluğunu kurdum ve yönettim. 30+ kişilik bir çekirdek takım kurarak 4 komite halinde yapılandırdım. Unides projesi olan Kariyer Pusulası Zirvesi'ni 200'den fazla katılımcıyla organize ettim. Dönem boyunca 6 organizasyon, 34 Medium yazısı ve 5 YouTube yayını çıkardık. BAUNTECH Start ve Yazan Zeka programlarında üç yapay zeka takımına mentörlük yaparak yazılım geliştirme süreçlerini yönettim. AppJam'25 yarışmasında mobil uygulama geliştirerek 48 saatlik hackathonda takım olarak 2.'lik, GNG Jam'de Unity tabanlı oyun geliştirerek 48 saatlik game jam'de takım olarak 3.'lük elde ettim. Öğrencileri HCCDA ve Huawei Bootcamp gibi global sertifika programlarına yönlendirdim. Medium Komitesi Başkan Yardımcısı (Ocak 2026 – Kasım 2026): Huawei Türkiye Medium platformunun stratejik ve operasyonel yönetimine katkı sağladım. HSD gönüllüsü üniversite öğrencilerinin yazdığı içerikler için editöryal iş akışını ve takvimi koordine ettim, öğrenci yazarlara teknik yazım konusunda mentörlük yaptım.",
+      "description": "Gönüllü olarak iki görev yürüttüm, ikisi de bitti. Kampüs Elçisi (Eylül 2025 – Eylül 2026): Huawei ekosisteminde edindiğim sertifikalar: HCCDA-Cloud Native, HCCDA-AI, HCCDA-Tech Essentials, HCSD Campus Ambassador ve Huawei Cloud AI Bootcamp. Balıkesir Üniversitesi'nde HSD Balıkesir topluluğunu kurdum ve yönettim. 30+ kişilik bir çekirdek takım kurarak 4 komite halinde yapılandırdım. Unides projesi olan Kariyer Pusulası Zirvesi'ni 200'den fazla katılımcıyla organize ettim. HSD Balıkesir olarak bu dönemde 6 organizasyon, 34 Medium yazısı ve 5 YouTube yayını çıkardık. BAUNTECH Start ve Yazan Zeka programlarında üç yapay zeka takımına mentörlük yaparak yazılım geliştirme süreçlerini yönettim. AppJam'25 yarışmasında mobil uygulama geliştirerek 48 saatlik hackathonda takım olarak 2.'lik, GNG Jam'de Unity tabanlı oyun geliştirerek 48 saatlik game jam'de takım olarak 3.'lük elde ettim. Öğrencileri HCCDA ve Huawei Bootcamp gibi global sertifika programlarına yönlendirdim. Medium Komitesi Başkan Yardımcısı (Ocak 2026 – Kasım 2026): Huawei Türkiye Medium platformunun stratejik ve operasyonel yönetimine katkı sağladım. HSD gönüllüsü üniversite öğrencilerinin yazdığı içerikler için editöryal iş akışını ve takvimi koordine ettim, öğrenci yazarlara teknik yazım konusunda mentörlük yaptım.",
       "site": {
         "company": "HUAWEI Student Developers",
         "role": "Kampüs Elçisi & Medium Komitesi Başkan Yardımcısı",
@@ -1692,5 +1692,11 @@
         ]
       }
     ]
-  }
+  },
+  "faq": [
+    {
+      "q": "Telefon uygulaması / mobil uygulama yaptın mı?",
+      "a": "Evet, Flutter ile iki Android uygulaması geliştirdim: Sağlıkla ve Vakit App. İkisinin de iOS sürümü yok. Cats Bilişim stajımda da şirketin CRM'ine bağlanan bir Flutter mobil uygulaması yazdım."
+    }
+  ]
 }
