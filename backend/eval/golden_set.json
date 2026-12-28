@@ -315,7 +315,7 @@
   "lang": "tr",
   "query": "Hangi projeleri geliştirdin?",
   "gold_records": [
-   "project:BAÜ Staj",
+   "project:Baun Ceng Staj",
    "project:Foundry Local RAG Agent",
    "project:İHA Telemetri Anomali Tespiti",
    "project:SFDDS",
@@ -358,7 +358,7 @@
   "lang": "tr",
   "query": "Toplam kaç tane projen var?",
   "gold_records": [
-   "project:BAÜ Staj",
+   "project:Baun Ceng Staj",
    "project:Foundry Local RAG Agent",
    "project:İHA Telemetri Anomali Tespiti",
    "project:SFDDS",
@@ -1229,9 +1229,9 @@
   "id": "new01",
   "category": "project_detail",
   "lang": "tr",
-  "query": "BAÜ Staj projesinde yapay zeka ne yapıyor?",
+  "query": "Baun Ceng Staj projesinde yapay zeka ne yapıyor?",
   "gold_records": [
-   "project:BAÜ Staj"
+   "project:Baun Ceng Staj"
   ],
   "must_include_any": [
    [
@@ -1273,7 +1273,7 @@
   "lang": "tr",
   "query": "Mail gönderen bir proje yaptın mı?",
   "gold_records": [
-   "project:BAÜ Staj"
+   "project:Baun Ceng Staj"
   ],
   "must_include_any": [
    [

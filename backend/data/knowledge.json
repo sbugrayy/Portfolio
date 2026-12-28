@@ -1,6 +1,6 @@
 {
   "name": "Buğra Yıldırım",
-  "about": "Ben Buğra Yıldırım, Balıkesir Üniversitesi Bilgisayar Mühendisliği öğrencisiyim (2023 – Haziran 2027, GANO 3.32/4.00). Cats Bilişim'deki yazılım mühendisliği stajımda (Temmuz–Eylül 2026) kurumsal CRM'e entegre bir ASP.NET Core Web API ve onu kullanan Flutter mobil uygulamasını geliştirdim. Haziran–Temmuz 2026'da Microsoft AI Innovators Staj Programı kapsamında .NET 10 ve Microsoft Foundry Local ile KVKK'ya uygun, %100 cihaz üzerinde çalışan agentic bir RAG doküman zekâsı platformu geliştirdim ve SSE akışıyla ilk çıktı süresini 8 saniyeye indirdim. Son projem BAÜ Staj, üniversitemin staj sürecini yürüten ve staj.bugrayildirim.tr adresinde yayında olan bir uygulama. HSD Türkiye'deki gönüllü görevlerimi de tamamladım: Balıkesir Kampüs Elçiliği Eylül 2026'da, Medium Komitesi Başkan Yardımcılığı Kasım 2026'da bitti. Şu an süren bir iş ya da görevim yok; üniversite eğitimime ve kendi projelerime devam ediyorum. Milli Teknoloji Akademisi Yapay Zeka Uzmanlık Programı'nı da Temmuz 2026'da bitirdim. Back-end mimarisi, RAG/LLM sistemleri, yapay zekâ ajanları ve bilgisayarlı görü alanlarında üretim odaklı projeler geliştiriyorum.",
+  "about": "Ben Buğra Yıldırım, Balıkesir Üniversitesi Bilgisayar Mühendisliği öğrencisiyim (2023 – Haziran 2027, GANO 3.32/4.00). Cats Bilişim'deki yazılım mühendisliği stajımda (Temmuz–Eylül 2026) kurumsal CRM'e entegre bir ASP.NET Core Web API ve onu kullanan Flutter mobil uygulamasını geliştirdim. Haziran–Temmuz 2026'da Microsoft AI Innovators Staj Programı kapsamında .NET 10 ve Microsoft Foundry Local ile KVKK'ya uygun, %100 cihaz üzerinde çalışan agentic bir RAG doküman zekâsı platformu geliştirdim ve SSE akışıyla ilk çıktı süresini 8 saniyeye indirdim. Son projem Baun Ceng Staj, üniversitemin staj sürecini yürüten ve staj.bugrayildirim.tr adresinde yayında olan bir uygulama. HSD Türkiye'deki gönüllü görevlerimi de tamamladım: Balıkesir Kampüs Elçiliği Eylül 2026'da, Medium Komitesi Başkan Yardımcılığı Kasım 2026'da bitti. Şu an süren bir iş ya da görevim yok; üniversite eğitimime ve kendi projelerime devam ediyorum. Milli Teknoloji Akademisi Yapay Zeka Uzmanlık Programı'nı da Temmuz 2026'da bitirdim. Back-end mimarisi, RAG/LLM sistemleri, yapay zekâ ajanları ve bilgisayarlı görü alanlarında üretim odaklı projeler geliştiriyorum.",
   "skills": {
     "yapay_zeka_ML": [
       "Python",
@@ -150,9 +150,10 @@
   },
   "projects": [
     {
-      "name": "BAÜ Staj",
+      "name": "Baun Ceng Staj",
       "aliases": [
-        "BAU Staj",
+        "BAÜ Staj",
+        "Baun Ceng",
         "BAUN Staj",
         "baun-staj",
         "staj uygulaması",

@@ -4,7 +4,7 @@
  * Davranışlar:
  *   • Enter → gönder, Shift+Enter → satır atla
  *   • Typing efekti cevap gelince çalışır
- *   • Mesaj geçmişi: maks 10, eskiler opacity 0.4
+ *   • Mesaj geçmişi: maks 10, eskiler hafif soluk (OLD_MESSAGE_OPACITY)
  *   • Loading: 3 nokta animasyonu
  */
 import { useRef, useState, useEffect } from 'react';
@@ -15,6 +15,11 @@ import { translations } from '../i18n/translations.js';
 import { API_URL, TYPING_SPEED_MS, IDLE_TIMEOUT_MS, MAX_HISTORY_TURNS, TEXTAREA_MAX_HEIGHT_PX } from '../config.js';
 import styles from '../styles/ChatInterface.module.css';
 
+// Önceki mesajlar geri planda kalır ama okunur
+const OLD_MESSAGE_OPACITY = 0.78;
+// Kullanıcı en alttan bu kadar (px) yukarı kaydırdıysa yeni metin ekranı aşağı çekmez
+const STICK_TO_BOTTOM_PX = 80;
+
 export default function ChatInterface() {
   const [input, setInput] = useState('');
   const [isSending, setIsSending] = useState(false);
@@ -24,13 +29,26 @@ export default function ChatInterface() {
   const t = translations[language];
   const historyRef = useRef(null);
   const textareaRef = useRef(null);
+  const stickRef = useRef(true);
 
-  // Yeni mesajda otomatik scroll
+  // Yeni mesajda ve cevap yazılırken alta kay ama son mesajın başını ekrandan çıkarma: uzun cevap
+  // baştan okunabilsin. Kullanıcı yukarıyı okuyorsa dokunma.
+  const lastMessageId = messages[messages.length - 1]?.id;
   useEffect(() => {
-    if (historyRef.current) {
-      historyRef.current.scrollTop = historyRef.current.scrollHeight;
-    }
+    stickRef.current = true;
+  }, [lastMessageId]);
+  useEffect(() => {
+    const el = historyRef.current;
+    if (!el || !stickRef.current || !el.lastElementChild) return;
+    const lastMessageTop = el.lastElementChild.getBoundingClientRect().top
+      - el.getBoundingClientRect().top + el.scrollTop;
+    el.scrollTop = Math.min(el.scrollHeight - el.clientHeight, lastMessageTop);
   }, [messages]);
+
+  const handleHistoryScroll = () => {
+    const el = historyRef.current;
+    stickRef.current = el.scrollHeight - el.scrollTop - el.clientHeight < STICK_TO_BOTTOM_PX;
+  };
 
   const handleSend = async () => {
     const query = input.trim();
@@ -66,7 +84,7 @@ export default function ChatInterface() {
   return (
     <div className={styles.container}>
       {/* Mesaj geçmişi */}
-      <div className={styles.history} ref={historyRef}>
+      <div className={styles.history} ref={historyRef} onScroll={handleHistoryScroll}>
         <AnimatePresence initial={false}>
           {messages.map((msg, idx) => {
             const isRecent = idx >= messages.length - 2;
@@ -74,9 +92,9 @@ export default function ChatInterface() {
               <motion.div
                 key={msg.id}
                 className={`${styles.message} ${styles[msg.role]}`}
-                style={{ opacity: isRecent ? 1 : 0.38 }}
+                style={{ opacity: isRecent ? 1 : OLD_MESSAGE_OPACITY }}
                 initial={{ opacity: 0, y: 12, scale: 0.97 }}
-                animate={{ opacity: isRecent ? 1 : 0.38, y: 0, scale: 1 }}
+                animate={{ opacity: isRecent ? 1 : OLD_MESSAGE_OPACITY, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.3 }}
               >
