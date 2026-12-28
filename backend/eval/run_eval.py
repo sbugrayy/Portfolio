@@ -89,7 +89,7 @@ def unsupported_numbers(answer: str, messages: list[dict]) -> list[str]:
     found = []
     for num in _NUMBER_RE.findall(answer):
         thousands = re.sub(r"[.,]000$", "", num)      # "138,000" ↔ kaynakta "138 bin"
-        if thousands != num and re.search(rf"\b{thousands} bin\b", source):
+        if thousands != num and re.search(rf"\b{thousands} bin", source):
             continue
         if (len(num) >= 2 or "." in num or "," in num) and num not in source \
                 and num.replace(",", ".") not in source and num not in found:
